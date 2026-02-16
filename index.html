@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<meta http-equiv="Cache-Control" content="no-transform" />
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate, private" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>☕ FAL & KEDİ SARAYI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5e6d3;
+            --bg-secondary: #fff9f0;
+            --coffee-dark: #3d2b16;
+            --coffee-medium: #8b5e3c;
+            --coffee-light: #b48b65;
+            --coffee-cream: #f0e3d5;
+            --accent: #c44536;
+            --text-dark: #2c1810;
+            --tarot-purple: #6b4f7c;
+            --story-green: #4a7c6b;
+            --cat-hunger: #ff9f43;
+            --cat-thirst: #54a0ff;
+            --cat-love: #ff6b6b;
+        }
+
+        /* GÜNDÜZ TEMASI (varsayılan) */
+        body {
+            background: linear-gradient(145deg, #f5e6d3 0%, #e8d5b5 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 10px;
+            transition: background 1s ease;
+        }
+
+        /* GECE TEMASI (otomatik 18:00-05:00) */
+        body.night-mode {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            --bg-primary: #1e1e2f;
+            --bg-secondary: #2a2a3c;
+            --coffee-dark: #e0b0a0;
+            --coffee-medium: #c0a080;
+            --coffee-light: #a08060;
+            --coffee-cream: #3a2a2a;
+            --accent: #ff6b6b;
+            --text-dark: #f0e0d0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: var(--bg-secondary);
+            border-radius: 40px;
+            padding: 20px;
+            border: 3px solid var(--coffee-light);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* İSİM MODAL */
+        .name-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            backdrop-filter: blur(10px);
+            padding: 15px;
+        }
+
+        .name-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 50px;
+            padding: 30px 20px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            border: 3px solid var(--coffee-light);
+        }
+
+        .name-modal-content h2 {
+            color: var(--coffee-dark);
+        }
+
+        .name-modal-content input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 40px;
+            border: 3px solid var(--coffee-light);
+            background: var(--bg-primary);
+            font-size: 1.1em;
+            color: var(--text-dark);
+        }
+
+        .name-modal-content button {
+            padding: 15px 30px;
+            border-radius: 40px;
+            border: none;
+            background: linear-gradient(145deg, var(--coffee-light), var(--coffee-medium));
+            color: white;
+            font-weight: bold;
+            font-size: 1.2em;
+            cursor: pointer;
+            border-bottom: 5px solid var(--coffee-dark);
+            width: 100%;
+        }
+
+        /* ÜST BAR */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--coffee-cream);
+            padding: 12px 15px;
+            border-radius: 50px;
+            border: 2px solid var(--coffee-light);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-primary);
+            padding: 6px 15px;
+            border-radius: 40px;
+            border: 2px solid var(--coffee-light);
+            font-weight: bold;
+            color: var(--text-dark);
+            font-size: 0.95em;
+        }
+
+        .user-info button {
+            background: var(--coffee-light);
+            border: none;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .live-clock {
+            background: var(--coffee-dark);
+            color: var(--coffee-cream);
+            padding: 6px 15px;
+            border-radius: 40px;
+            font-weight: bold;
+            border: 2px solid var(--coffee-light);
+            font-size: 0.95em;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 6px 15px;
+            border-radius: 40px;
+            border: 2px solid var(--coffee-light);
+            background: var(--bg-primary);
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+            font-size: 0.9em;
+        }
+
+        .nav-btn.active {
+            background: var(--coffee-light);
+            color: white;
+        }
+
+        /* ANA İÇERİK - MOBİL UYUMLU */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 0.8fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* SOL PANEL - FAL */
+        .left-panel {
+            background: var(--coffee-cream);
+            border-radius: 30px;
+            padding: 20px 15px;
+            border: 2px solid var(--coffee-light);
+        }
+
+        .welcome-message {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .welcome-message span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .cup-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cup {
+            position: relative;
+            width: 150px;
+            height: 130px;
+            background: linear-gradient(145deg, #f7f3ee, #e8ddd0);
+            border-radius: 0 0 75px 75px;
+            box-shadow: 0 12px 0 var(--coffee-light);
+            border: 4px solid var(--coffee-medium);
+            border-top: 6px solid var(--coffee-medium);
+            overflow: hidden;
+        }
+
+        .cup::before {
+            content: "";
+            position: absolute;
+            right: -28px;
+            top: 25px;
+            width: 35px;
+            height: 50px;
+            border: 4px solid var(--coffee-medium);
+            border-left: none;
+            border-radius: 0 25px 25px 0;
+            background: linear-gradient(145deg, #f7f3ee, #e8ddd0);
+        }
+
+        /* BUHAR */
+        .steam {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 25px;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            filter: blur(3px);
+            animation: steam 2.5s infinite;
+        }
+
+        .steam1 { left: 30%; animation-delay: 0s; }
+        .steam2 { left: 50%; animation-delay: 0.7s; }
+        .steam3 { left: 70%; animation-delay: 1.3s; }
+
+        @keyframes steam {
+            0% { transform: translateX(-50%) translateY(0); opacity: 0.8; }
+            100% { transform: translateX(-50%) translateY(-30px); opacity: 0; }
+        }
+
+        .coffee-grounds {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: radial-gradient(circle at 30% 50%, #3d2b16, #1a0f0a);
+            transition: height 0.5s ease;
+            border-radius: 0 0 70px 70px;
+        }
+
+        .cup-text {
+            text-align: center;
+            margin: 8px 0 15px;
+            font-size: 1.1em;
+            color: var(--coffee-dark);
+            cursor: pointer;
+        }
+
+        /* ZAMAN SAYACI - 3 DAKİKA */
+        .timer-container {
+            text-align: center;
+            margin: 12px 0;
+        }
+
+        .timer-circle {
+            display: inline-block;
+            background: var(--coffee-dark);
+            color: var(--coffee-cream);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.3em;
+            border: 2px solid var(--coffee-light);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* İSTATİSTİKLER */
+        .stats-row {
+            display: flex;
+            justify-content: space-around;
+            margin: 12px 0;
+            background: var(--bg-primary);
+            padding: 8px 5px;
+            border-radius: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8em;
+        }
+
+        /* DUYGU SEÇİCİ */
+        .mood-selector {
+            background: var(--bg-primary);
+            border-radius: 25px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .mood-title {
+            font-size: 1em;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .mood-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .mood-btn {
+            padding: 8px 5px;
+            border-radius: 30px;
+            border: 2px solid var(--coffee-light);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+            font-size: 0.9em;
+        }
+
+        .mood-btn.active {
+            background: var(--coffee-light);
+            color: white;
+        }
+
+        /* FAL METNİ - UZUN */
+        .daily-fortune {
+            background: var(--bg-primary);
+            padding: 15px;
+            border-radius: 25px;
+            margin: 15px 0;
+            border-left: 6px solid var(--accent);
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--text-dark);
+            min-height: 150px;
+            font-style: italic;
+        }
+
+        .surprise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .surprise-item {
+            background: var(--bg-primary);
+            border-radius: 18px;
+            padding: 10px 3px;
+            text-align: center;
+            border: 2px solid var(--coffee-light);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-dark);
+            font-size: 0.85em;
+        }
+
+        .surprise-item i {
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .message-box {
+            background: var(--bg-primary);
+            padding: 12px;
+            border-radius: 18px;
+            margin-top: 12px;
+            min-height: 60px;
+            color: var(--text-dark);
+            font-size: 0.9em;
+        }
+
+        /* ORTA PANEL - HİKAYE VE KAHVE BUTONU */
+        .middle-panel {
+            background: var(--coffee-cream);
+            border-radius: 30px;
+            padding: 20px 15px;
+            border: 2px solid var(--coffee-light);
+        }
+
+        .story-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .story-content {
+            background: var(--bg-primary);
+            padding: 18px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--text-dark);
+            min-height: 150px;
+            border-left: 6px solid var(--story-green);
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        /* KAHVE BUTONU - FAL HİKAYEN ALTINDA */
+        .coffee-invite {
+            background: linear-gradient(145deg, var(--coffee-light), var(--coffee-medium));
+            border: none;
+            color: white;
+            font-size: 1.2em;
+            padding: 15px;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            border-bottom: 5px solid var(--coffee-dark);
+            margin: 10px 0 15px;
+            transition: all 0.1s ease;
+        }
+
+        .coffee-invite:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        /* KEDİ BÖLÜMÜ */
+        .cat-section {
+            background: var(--bg-primary);
+            border-radius: 25px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+
+        .cat-title {
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-emoji {
+            font-size: 1.8em;
+        }
+
+        .cat-bars {
+            margin-bottom: 15px;
+        }
+
+        .cat-bar-item {
+            margin-bottom: 12px;
+        }
+
+        .cat-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+            font-size: 0.9em;
+            color: var(--text-dark);
+        }
+
+        .cat-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .cat-bar-fill {
+            height: 100%;
+            width: 100%;
+            transition: width 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .hunger-fill { background: var(--cat-hunger); }
+        .thirst-fill { background: var(--cat-thirst); }
+        .love-fill { background: var(--cat-love); }
+
+        .cat-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .cat-btn {
+            padding: 12px 5px;
+            border-radius: 30px;
+            border: none;
+            background: var(--coffee-light);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9em;
+            border-bottom: 3px solid var(--coffee-dark);
+            transition: all 0.1s ease;
+        }
+
+        .cat-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+        }
+
+        .cat-message {
+            margin-top: 12px;
+            padding: 10px;
+            background: var(--coffee-cream);
+            border-radius: 20px;
+            font-size: 0.9em;
+            text-align: center;
+            color: var(--text-dark);
+            min-height: 50px;
+        }
+
+        /* SAĞ PANEL - BAŞARILAR VE ARŞİV */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .achievements-panel {
+            background: var(--coffee-cream);
+            border-radius: 30px;
+            padding: 20px 15px;
+            border: 2px solid var(--coffee-light);
+        }
+
+        .achievements-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .achievement-item {
+            background: var(--bg-primary);
+            border-radius: 18px;
+            padding: 12px 5px;
+            text-align: center;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+            font-size: 0.85em;
+        }
+
+        .achievement-item.unlocked {
+            opacity: 1;
+            background: linear-gradient(145deg, #d4b08c, #b48b65);
+            transform: scale(1.02);
+        }
+
+        .achievement-icon {
+            font-size: 1.8em;
+            margin-bottom: 3px;
+        }
+
+        .archive-panel {
+            background: var(--coffee-cream);
+            border-radius: 30px;
+            padding: 20px 15px;
+            border: 2px solid var(--coffee-light);
+        }
+
+        .archive-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .archive-list {
+            max-height: 200px;
+            overflow-y: auto;
+            background: var(--bg-primary);
+            border-radius: 18px;
+            padding: 10px;
+        }
+
+        .archive-item {
+            background: var(--coffee-cream);
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 12px;
+            font-size: 0.85em;
+            color: var(--text-dark);
+            border-left: 4px solid var(--accent);
+            word-break: break-word;
+        }
+
+        /* TAROT PANELİ */
+        .tarot-panel {
+            background: linear-gradient(145deg, #2c1810, #1a0f0a);
+            border-radius: 40px;
+            padding: 20px;
+            border: 3px solid var(--tarot-purple);
+            color: #e8d5b5;
+        }
+
+        .tarot-header h2 {
+            text-align: center;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .tarot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .tarot-card {
+            aspect-ratio: 2/3;
+            background: linear-gradient(145deg, #4a2c2c, #2c1a1a);
+            border-radius: 12px;
+            border: 2px solid var(--tarot-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            cursor: pointer;
+        }
+
+        /* MASAL PANELİ */
+        .story-panel {
+            background: linear-gradient(145deg, #4a7c6b, #2d5a4a);
+            border-radius: 40px;
+            padding: 20px;
+            border: 3px solid var(--story-green);
+            color: #f0e6d2;
+        }
+
+        .story-header h2 {
+            text-align: center;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .story-item {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 8px 3px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: all 0.2s ease;
+        }
+
+        .story-item:hover {
+            border: 1px solid var(--gold);
+        }
+
+        .story-item.active {
+            background: rgba(255,255,255,0.3);
+            border: 1px solid white;
+        }
+
+        .story-display {
+            background: rgba(0,0,0,0.2);
+            border-radius: 30px;
+            padding: 15px;
+            margin: 15px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .story-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .story-btn {
+            padding: 12px 25px;
+            border-radius: 40px;
+            border: none;
+            background: var(--coffee-light);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.2s ease;
+            flex: 1;
+        }
+
+        .story-btn:hover {
+            opacity: 0.9;
+        }
+
+        .story-btn.active {
+            background: #4CAF50;
+        }
+
+        /* FOOTER - AYŞE NUR'A ÖZEL */
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px 15px;
+            background: var(--coffee-cream);
+            border-radius: 40px;
+            border: 2px solid var(--coffee-light);
+            font-size: 0.9em;
+            color: var(--coffee-dark);
+            font-style: italic;
+        }
+
+        .footer strong {
+            color: var(--accent);
+            font-size: 1.1em;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .shake {
+            animation: shake 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* MOBİL DÜZENLEMELER */
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-buttons {
+                justify-content: center;
+            }
+            
+            .cup {
+                width: 170px;
+                height: 150px;
+            }
+            
+            .story-grid {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 12px;
+            }
+            
+            .cup {
+                width: 140px;
+                height: 120px;
+            }
+            
+            .mood-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .story-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .cat-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- İSİM MODAL -->
+    <div id="nameModal" class="name-modal">
+        <div class="name-modal-content">
+            <h2 style="color: var(--coffee-dark);">☕ HOŞGELDİN</h2>
+            <p style="color: var(--coffee-medium); margin: 10px 0;">Önce adını öğrenelim:</p>
+            <input type="text" id="modalNameInput" placeholder="Adını yaz..." autofocus>
+            <button onclick="saveNameFromModal()">BAŞLA</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ÜST BAR -->
+        <div class="top-bar">
+            <div class="user-info">
+                <span id="displayName">Ziyaretçi</span>
+                <button onclick="document.getElementById('nameModal').style.display='flex'">Başla</button>
+            </div>
+            
+            <div class="live-clock" id="liveClock"></div>
+
+            <div class="nav-buttons">
+                <button class="nav-btn active" onclick="switchPanel('coffee')">☕ KAHVE</button>
+                <button class="nav-btn" onclick="switchPanel('tarot')">🔮 TAROT</button>
+                <button class="nav-btn" onclick="switchPanel('stories')">📚 MASAL</button>
+            </div>
+        </div>
+
+        <!-- KAHVE FALI PANELİ (AKTİF) -->
+        <div id="coffeePanel" class="panel active">
+            <div class="main-content">
+                <!-- SOL PANEL - FAL -->
+                <div class="left-panel">
+                    <div class="welcome-message">
+                        Hoşgeldin <span id="panelName">Ziyaretçi</span>
+                    </div>
+
+                    <!-- FİNCAN -->
+                    <div class="cup-container" id="cupTrigger">
+                        <div class="cup">
+                            <div class="steam steam1"></div>
+                            <div class="steam steam2"></div>
+                            <div class="steam steam3"></div>
+                            <div class="coffee-grounds" id="coffeeGrounds"></div>
+                        </div>
+                    </div>
+                    <div class="cup-text" id="cupText">Fal bakmak için tıkla ☕</div>
+
+                    <!-- ZAMAN SAYACI - 3 DAKİKA -->
+                    <div class="timer-container">
+                        <span class="timer-circle" id="mainTimer">00:00</span>
+                    </div>
+
+                    <!-- İSTATİSTİKLER -->
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="stat-value" id="fortuneCount">0</div>
+                            <div class="stat-label">Fal</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="streakCount">0</div>
+                            <div class="stat-label">Seri</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="symbolCount">0</div>
+                            <div class="stat-label">Sembol</div>
+                        </div>
+                    </div>
+
+                    <!-- DUYGU SEÇİCİ -->
+                    <div class="mood-selector">
+                        <div class="mood-title">📊 Bugün nasıl hissediyorsun?</div>
+                        <div class="mood-buttons">
+                            <button class="mood-btn" onclick="setMood('mutlu')">😊 Mutlu</button>
+                            <button class="mood-btn" onclick="setMood('uzgun')">😢 Üzgün</button>
+                            <button class="mood-btn" onclick="setMood('heyecanli')">🤩 Heyecanlı</button>
+                            <button class="mood-btn" onclick="setMood('yoruldum')">😴 Yoruldum</button>
+                        </div>
+                    </div>
+
+                    <!-- FAL METNİ - UZUN -->
+                    <div class="daily-fortune" id="dailyFortune">
+                        Fincana tıkla, falın açılsın...
+                    </div>
+
+                    <!-- SÜRPRİZ GRİD -->
+                    <div class="surprise-grid">
+                        <div class="surprise-item" data-surprise="animal"><i>🐕</i> Dost</div>
+                        <div class="surprise-item" data-surprise="money"><i>💰</i> Para</div>
+                        <div class="surprise-item" data-surprise="letter"><i>✉️</i> Mektup</div>
+                        <div class="surprise-item" data-surprise="alien"><i>👽</i> Uzaylı</div>
+                        <div class="surprise-item" data-surprise="star"><i>⭐</i> Yıldız</div>
+                        <div class="surprise-item" data-surprise="coffee"><i>☕</i> Kahve</div>
+                    </div>
+
+                    <div class="message-box" id="messageBox">
+                        Sürprizlere tıkla! 👆
+                    </div>
+                </div>
+
+                <!-- ORTA PANEL - HİKAYE, KAHVE BUTONU VE KEDİ -->
+                <div class="middle-panel">
+                    <div class="story-title">
+                        <span>📖 FAL HİKAYEN</span>
+                        <span id="storyProgress">[Bölüm 1/10]</span>
+                    </div>
+                    <div class="story-content" id="storyContent">
+                        Henüz bir hikaye yok. Fal bakmaya başla!
+                    </div>
+
+                    <!-- KAHVE BUTONU - FAL HİKAYEN ALTINDA -->
+                    <button class="coffee-invite" id="coffeeInviteButton">
+                        ☕ BİR KAHVE İÇELİM Mİ?
+                    </button>
+
+                    <!-- KEDİ BÖLÜMÜ -->
+                    <div class="cat-section">
+                        <div class="cat-title">
+                            <span class="cat-emoji">🐱</span>
+                            <span>KEDİN MİNNOŞ</span>
+                        </div>
+                        
+                        <div class="cat-bars">
+                            <div class="cat-bar-item">
+                                <div class="cat-bar-label">
+                                    <span>Açlık</span>
+                                    <span id="hungerValue">100%</span>
+                                </div>
+                                <div class="cat-bar-bg">
+                                    <div class="cat-bar-fill hunger-fill" id="hungerBar" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="cat-bar-item">
+                                <div class="cat-bar-label">
+                                    <span>Susuzluk</span>
+                                    <span id="thirstValue">100%</span>
+                                </div>
+                                <div class="cat-bar-bg">
+                                    <div class="cat-bar-fill thirst-fill" id="thirstBar" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <div class="cat-bar-item">
+                                <div class="cat-bar-label">
+                                    <span>Sevgi</span>
+                                    <span id="loveValue">100%</span>
+                                </div>
+                                <div class="cat-bar-bg">
+                                    <div class="cat-bar-fill love-fill" id="loveBar" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cat-buttons">
+                            <button class="cat-btn" onclick="feedCat()">🍖 Yemek Ver</button>
+                            <button class="cat-btn" onclick="waterCat()">💧 Su Ver</button>
+                            <button class="cat-btn" onclick="playWithCat()">🧶 Oyna</button>
+                        </div>
+
+                        <div class="cat-message" id="catMessage">
+                            Minnoş seninle oynamak istiyor! 🐱
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SAĞ PANEL - BAŞARILAR VE ARŞİV -->
+                <div class="right-panel">
+                    <!-- BAŞARILAR -->
+                    <div class="achievements-panel">
+                        <div class="achievements-title">🏆 BAŞARILARIN</div>
+                        <div class="achievements-grid" id="achievementsGrid">
+                            <div class="achievement-item" id="achievement1">
+                                <div class="achievement-icon">🌙</div>
+                                <div>Gece Kuşu</div>
+                                <small>Gece 3'te fal bak</small>
+                            </div>
+                            <div class="achievement-item" id="achievement2">
+                                <div class="achievement-icon">☕</div>
+                                <div>Fal Kolik</div>
+                                <small>100 fal bak</small>
+                            </div>
+                            <div class="achievement-item" id="achievement3">
+                                <div class="achievement-icon">⚡</div>
+                                <div>Kahve Tiryakisi</div>
+                                <small>Günde 10 fal</small>
+                            </div>
+                            <div class="achievement-item" id="achievement4">
+                                <div class="achievement-icon">👑</div>
+                                <div>Ustalık Eseri</div>
+                                <small>Tüm semboller</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ARŞİV - KALICI -->
+                    <div class="archive-panel">
+                        <div class="archive-title">📜 FAL ARŞİVİN</div>
+                        <div class="archive-list" id="archiveList">
+                            <div class="archive-item">Henüz fal yok</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAROT PANELİ -->
+        <div id="tarotPanel" class="panel tarot-panel hidden">
+            <div class="tarot-header">
+                <h2>🔮 TAROT FALI</h2>
+                <p style="font-size: 0.9em;">3 kart seç, geleceğini öğren</p>
+            </div>
+
+            <div class="tarot-grid" id="tarotGrid"></div>
+
+            <button class="story-btn" onclick="shuffleTarot()" style="width: 100%; background: var(--tarot-purple); border-bottom-color: #2c1a1a; margin-bottom: 15px;">
+                🔮 KARTLARI KARIŞTIR
+            </button>
+
+            <div class="tarot-reading" id="tarotReading" style="font-size: 0.9em;">
+                Kart çekmek için butona tıkla...
+            </div>
+        </div>
+
+        <!-- MASAL PANELİ -->
+        <div id="storiesPanel" class="panel story-panel hidden">
+            <div class="story-header">
+                <h2 style="font-size: 1.5em;">📚 15 MASAL</h2>
+            </div>
+
+            <div class="story-grid" id="storyGrid"></div>
+
+            <div class="story-display" id="storyDisplay" style="font-size: 0.9em; padding: 15px; max-height: 300px; overflow-y: auto;">
+                Bir masal seç...
+            </div>
+
+            <div class="story-controls">
+                <button class="story-btn" onclick="playStory()" id="playStoryBtn">🔊 OKU</button>
+                <button class="story-btn" onclick="stopStory()" id="stopStoryBtn">⏹ DURDUR</button>
+            </div>
+        </div>
+
+        <!-- FOOTER - AYŞE NUR'A ÖZEL -->
+        <div class="footer">
+            <p>✨ Bu site <strong>Ayşe Nur Büyüktaş</strong>'a özel olarak tasarlanmıştır ✨</p>
+            <p style="font-size: 0.8em; margin-top: 8px; opacity: 0.8;">© 2026 Tüm hakları saklıdır</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== VERİTABANI (Kalıcı) ==========
+        let userData = {
+            name: 'Ziyaretçi',
+            fortuneCount: 0,
+            streak: 0,
+            lastFortuneDate: '',
+            collectedSymbols: [],
+            storyChapter: 1,
+            storyText: 'Henüz bir hikaye yok. Fal bakmaya başla!',
+            archive: [],
+            mood: 'mutlu',
+            achievements: {
+                nightOwl: false,
+                fortuneAddict: false,
+                coffeeAddict: false,
+                master: false
+            },
+            lastTimerValue: 0,
+            lastTimerUpdate: Date.now(),
+            // Kedi değerleri
+            catHunger: 100,
+            catThirst: 100,
+            catLove: 100,
+            lastCatUpdate: Date.now()
+        };
+
+        // LocalStorage'dan yükle
+        function loadUserData() {
+            const saved = localStorage.getItem('catFortuneData');
+            if(saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    userData = {...userData, ...parsed};
+                    
+                    // Zaman kontrolü
+                    if(userData.lastTimerUpdate && userData.lastTimerValue > 0) {
+                        const now = Date.now();
+                        const elapsedSeconds = Math.floor((now - userData.lastTimerUpdate) / 1000);
+                        userData.lastTimerValue = Math.max(0, userData.lastTimerValue - elapsedSeconds);
+                        userData.lastTimerUpdate = now;
+                    }
+                    
+                    // Kedi zaman kontrolü
+                    if(userData.lastCatUpdate) {
+                        const now = Date.now();
+                        const elapsedMinutes = (now - userData.lastCatUpdate) / 60000;
+                        const decrease = Math.min(elapsedMinutes * 2, 40);
+                        
+                        userData.catHunger = Math.max(20, userData.catHunger - decrease);
+                        userData.catThirst = Math.max(20, userData.catThirst - decrease);
+                        userData.catLove = Math.max(20, userData.catLove - decrease);
+                        
+                        userData.lastCatUpdate = now;
+                    }
+                } catch(e) {}
+            }
+            updateTimerDisplay();
+            updateCatBars();
+            updateUI();
+        }
+
+        function saveUserData() {
+            userData.lastTimerUpdate = Date.now();
+            userData.lastCatUpdate = Date.now();
+            localStorage.setItem('catFortuneData', JSON.stringify(userData));
+        }
+
+        // ========== İSİM MODAL ==========
+        function saveNameFromModal() {
+            const name = document.getElementById('modalNameInput').value.trim();
+            if(name) userData.name = name;
+            document.getElementById('displayName').textContent = userData.name;
+            document.getElementById('panelName').textContent = userData.name;
+            document.getElementById('nameModal').style.display = 'none';
+            saveUserData();
+        }
+
+        // ========== OTOMATİK GECE MODU ==========
+        function checkNightMode() {
+            const hour = new Date().getHours();
+            if(hour >= 18 || hour < 5) {
+                document.body.classList.add('night-mode');
+            } else {
+                document.body.classList.remove('night-mode');
+            }
+        }
+        checkNightMode();
+        setInterval(checkNightMode, 60000);
+
+        // ========== ZAMAN SAYACI - 3 DAKİKA ==========
+        let timerInterval;
+
+        function startTimer() {
+            if(timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if(userData.lastTimerValue > 0) {
+                    userData.lastTimerValue--;
+                    updateTimerDisplay();
+                    saveUserData();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(userData.lastTimerValue / 60);
+            const seconds = userData.lastTimerValue % 60;
+            document.getElementById('mainTimer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // ========== KEDİ FONKSİYONLARI ==========
+        function updateCatBars() {
+            document.getElementById('hungerBar').style.width = userData.catHunger + '%';
+            document.getElementById('thirstBar').style.width = userData.catThirst + '%';
+            document.getElementById('loveBar').style.width = userData.catLove + '%';
+            
+            document.getElementById('hungerValue').textContent = Math.round(userData.catHunger) + '%';
+            document.getElementById('thirstValue').textContent = Math.round(userData.catThirst) + '%';
+            document.getElementById('loveValue').textContent = Math.round(userData.catLove) + '%';
+            
+            // Kedi mesajını güncelle
+            const catMsg = document.getElementById('catMessage');
+            if(userData.catHunger < 30) {
+                catMsg.innerHTML = '🍖 Minnoş çok acıktı! Lütfen yemek ver...';
+            } else if(userData.catThirst < 30) {
+                catMsg.innerHTML = '💧 Minnoş çok susadı! Su vermelisin...';
+            } else if(userData.catLove < 30) {
+                catMsg.innerHTML = '🧶 Minnoş ilgi istiyor! Biraz oynar mısın?';
+            } else if(userData.catHunger > 80 && userData.catThirst > 80 && userData.catLove > 80) {
+                catMsg.innerHTML = '🐱 Minnoş çok mutlu! Mırıl mırıl...';
+            } else {
+                catMsg.innerHTML = '🐱 Minnoş seninle vakit geçirmekten mutlu!';
+            }
+        }
+
+        function feedCat() {
+            userData.catHunger = Math.min(100, userData.catHunger + 30);
+            userData.catLove = Math.min(100, userData.catLove + 5);
+            document.getElementById('catMessage').innerHTML = '🍖 Minnoş mamasını çok sevdi! Teşekkür eder miyav!';
+            updateCatBars();
+            saveUserData();
+        }
+
+        function waterCat() {
+            userData.catThirst = Math.min(100, userData.catThirst + 30);
+            userData.catLove = Math.min(100, userData.catLove + 5);
+            document.getElementById('catMessage').innerHTML = '💧 Minnoş suyunu içti, çok mutlu!';
+            updateCatBars();
+            saveUserData();
+        }
+
+        function playWithCat() {
+            userData.catLove = Math.min(100, userData.catLove + 30);
+            userData.catHunger = Math.max(20, userData.catHunger - 5);
+            userData.catThirst = Math.max(20, userData.catThirst - 5);
+            document.getElementById('catMessage').innerHTML = '🧶 Minnoş oyun oynarken çok eğlendi! Pati pati!';
+            updateCatBars();
+            saveUserData();
+        }
+
+        // Kedi barları her dakika azalsın
+        setInterval(() => {
+            userData.catHunger = Math.max(20, userData.catHunger - 2);
+            userData.catThirst = Math.max(20, userData.catThirst - 2);
+            userData.catLove = Math.max(20, userData.catLove - 1);
+            updateCatBars();
+            saveUserData();
+        }, 60000);
+
+        // ========== DUYGU DURUMU ==========
+        function setMood(mood) {
+            userData.mood = mood;
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if(btn.textContent.includes(mood === 'mutlu' ? 'Mutlu' : 
+                    mood === 'uzgun' ? 'Üzgün' : 
+                    mood === 'heyecanli' ? 'Heyecanlı' : 'Yoruldum')) {
+                    btn.classList.add('active');
+                }
+            });
+            saveUserData();
+        }
+
+        // ========== 20 FARKLI UZUN FAL METNİ ==========
+        const fortuneLibrary = [
+            "{name}, fincanının dibinde {symbol} görüyorum. Bu çok nadir rastlanan bir şekil. Kahve telveleri öyle güzel dizilmiş ki, adeta sana bir hikaye anlatıyor. {symbol} sembolü, yakında hayatında güzel gelişmeler olacağını müjdeliyor. Birkaç gün içinde belki de hiç beklemediğin bir yerden güzel bir haber alabilirsin. Fincanın kenarındaki bu yükseltiler, yolculuk habercisi. Yakında kısa bir seyahatin olabilir. Ama üzülme, döndüğünde seni güzel sürprizler bekliyor olacak. Telve tanelerinin ortadaki bu kümesi, etrafında seni düşünen insanlar olduğunu gösteriyor. Yalnız değilsin. Kahvenin köpüğü de çok güzel, bu da keyfinin yerinde olacağına işaret.",
+            
+            "Ah {name}, fincanında bugün çok özel şeyler var. Şu gördüğün {symbol} işareti, aslında büyük bir servetin habercisi. Ama para sadece maddi olmaz, manevi zenginlik de vardır. Yakında bir dostun sana çok değerli bir hediye verebilir ya da birisiyle çok güzel bir anı biriktireceksin. Fincanın tabanına doğru inen çizgiler, uzun bir yolculuğa çıkacağını gösteriyor. Belki de iş için, belki de keyif için olacak. Ama nereye gidersen git, yanında güzel hatıralar götüreceksin. {symbol} sembolü aynı zamanda yeni bir başlangıcın da işareti. Hayatında yeni bir sayfa açmaya hazır ol.",
+            
+            "Bugün fincanında {symbol} var {name}! Bu sembol, gökyüzünden gelen bir mesaj gibi. Eskiler der ki, {symbol} görmek, duaların kabul olduğuna işarettir. Bir dileğin varsa, çok yakında gerçekleşebilir. Fincanın sap kısmına yakın olan bu şekil, ailenden güzel bir haber alacağını söylüyor. Belki de uzun zamandır görmediğin bir akraban seni arayacak ya da ziyarete gelecek. Kahvenin ortasındaki bu boşluk, yeni bir nefes alman gerektiğini gösteriyor. Biraz kendine zaman ayır, yürüyüş yap, sevdiğin bir şeylerle ilgilen.",
+            
+            "{name}, falına bakar bakmaz içim açıldı. Şu {symbol} ne güzel duruyor öyle! Bu sembol, aşk hayatında güzel gelişmeler olacağını gösteriyor. Eğer bir ilişkin varsa, daha da derinleşecek, belki de evliliğe doğru gidecek. Yoksa, yakında biriyle tanışabilirsin. Kalbini açık tut. Fincanın kenarındaki bu dalgalar, heyecanlı günlerin habercisi. Ama telaş yapma, her şey yolunda gidecek. {symbol} aynı zamanda koruyucu bir semboldür. Etrafında seni seven, seni koruyan insanlar var.",
+            
+            "{name}, fincanın tıklım tıklım dolu! Bak şu {symbol} işaretine. Bu, bolluk ve bereket demek. Sadece para olarak düşünme; sevgi bolluğu, arkadaşlık bolluğu, sağlık bolluğu da olabilir. Fincanın içinde yükselen bu çizgiler, kariyer hayatında yükselişe geçeceğini gösteriyor. Belki terfi alacaksın, belki yeni bir iş teklifi. Ama ne olursa olsun, senin için iyi olacak. {symbol} sembolü, uzun zamandır çözemediğin bir sorunun yakında biteceğini müjdeliyor.",
+            
+            "Vay vay vay {name}! Fincanında {symbol} görmek büyük şans. Bu sembolü herkeste göremeyiz. Eskiden falcılar, {symbol} görenlerin ömrünün uzun olacağına inanırlarmış. Sağlıkla ilgili güzel gelişmeler olabilir. Fincanın kenarındaki bu küçük taneler, küçük ama keyifli sürprizlerin habercisi. Belki bir arkadaşın seni arayacak, belki sevdiğin bir yemeği yiyeceksin. Hayatın küçük mutluluklardan ibaret olduğunu unutma. {symbol} aynı zamanda yeni insanlarla tanışacağın anlamına gelir.",
+            
+            "{name}, fincanına bakıyorum da {symbol} ne kadar net çıkmış! Bu sembol, senin ne kadar güçlü biri olduğunu gösteriyor. Zorluklar karşısında yılmayan, hep dimdik duran bir yapın var. Bu özelliğin sayesinde yakında bir engeli aşacaksın. Fincanın dibindeki bu kalın çizgi, uzun soluklu bir işe başlayacağını gösteriyor. Belki yeni bir proje, belki yeni bir hobi. Ama emin ol, bu işte başarılı olacaksın. {symbol} sembolü, etrafındaki insanların sana ne kadar değer verdiğini de gösteriyor.",
+            
+            "Oh {name}, bugün falın pek keyifli! Şu {symbol} işareti, kahkaha dolu günlerin habercisi. Yakında çok güleceğin, eğleneceğin anlar yaşayacaksın. Belki bir arkadaşınla güzel bir vakit geçirecek, belki de çok sevdiğin bir komedi filmi izleyeceksin. Fincanın sapına yakın olan bu yuvarlak şekil, bir sürpriz davet alabileceğini gösteriyor. Belki bir düğün, belki bir kutlama. Ne olursa olsun, katıl, eğlen. {symbol} aynı zamanda yaratıcılığın artacağı anlamına gelir.",
+            
+            "{name}, fincanında {symbol} görüyorum ve bu beni çok heyecanlandırdı. Bu sembol, uzun zamandır beklediğin bir haberin gelebileceğini söylüyor. Sabırlı ol, çünkü güzel şeyler zamanla gelir. Fincanın kenarındaki bu yükselti, bir yolculuğa çıkacağını gösteriyor. Belki iş için, belki de keyif için olacak. Ama nereye gidersen git, yanında güzel hatıralar götüreceksin. {symbol} aynı zamanda, geçmişte kalan bir konunun kapanacağı anlamına gelir.",
+            
+            "{name}, falında bugün {symbol} var ve bu çok özel. Bu sembol, etrafındaki insanların sana ne kadar güvendiğini gösteriyor. Sen iyi bir arkadaş, iyi bir dostsun. Fincanın tabanındaki bu şekil, maddi konularda rahatlayacağını müjdeliyor. Belki beklenmedik bir para gelecek, belki bir alacağın ödenecek. Ama en önemlisi, manevi olarak zenginleşeceksin. {symbol} aynı zamanda, yeni bir aşkın habercisi olabilir. Kalbini açık tut, çünkü sürprizler her an kapını çalabilir.",
+            
+            "Bakıyorum da {name}, fincanın çok konuşkan bugün. Şu {symbol} ne kadar da belirgin! Bu sembol, yakında hayatında bir dönüm noktası yaşayacağını gösteriyor. Bu bir karar olabilir, yeni bir başlangıç olabilir. Ama emin ol, iyi yönde olacak. Fincanın içindeki bu yollar, önünde birçok seçenek olduğunu gösteriyor. Hangisini seçersen seç, doğru kararı vereceksin. {symbol} sembolü, içindeki rehberin seni yanıltmayacağını söylüyor. Sezgilerine güven.",
+            
+            "{name}, falında {symbol} çıktı ve bu harika! Bu sembol, bolluk ve bereketin yanı sıra, yeni bir iş teklifi veya kariyer fırsatı anlamına da gelebilir. Fincanın kenarındaki bu çizgiler, yeni insanlarla tanışacağını gösteriyor. Belki iş hayatında, belki sosyal çevrende. Ama bu tanışmaların hayatına güzellik katacak. {symbol} aynı zamanda, uzun zamandır görmediğin bir dostunla karşılaşacağın anlamına gelir. Eski günleri yad edip güzel vakit geçireceksiniz."
+        ];
+
+        // ========== 20 FARKLI HİKAYE METNİ ==========
+        const storyMessages = [
+            "{name}, fincanında beliren {symbol} sembolü, aslında sana bir mesaj getiriyor. Bu mesaj çok eski zamanlardan, belki de bir atandan miras kalan bir bilgelik. {symbol}, sana sabırlı olman gerektiğini söylüyor. Çünkü güzel şeyler zamanla olgunlaşır, tıpkı kahvenin demlenmesi gibi. Ama merak etme, beklediğin şeyler çok yakında gerçekleşecek. Belki yarın, belki bir hafta sonra. Ama olduğunda, neden beklediğini anlayacaksın. Şu an yaşadığın her an, seni daha güçlü kılıyor.",
+            
+            "{name}, bugün falında {symbol} çıktı ve bu çok özel. Bu sembol, aslında senin iç dünyanın bir yansıması. Ne kadar derin, ne kadar karmaşık, ne kadar güzel olduğunu gösteriyor. Bazen kendini yalnız hissedebilirsin ama bil ki {symbol} gibi, sen de bu dünyada teksin ve değerlisin. Önümüzdeki günlerde, belki de bir arkadaşın sana ne kadar değerli olduğunu hissettirecek. Belki bir hediye, belki bir mesaj, belki de sıcacık bir kahve daveti.",
+            
+            "{name}, fincanındaki {symbol} işareti, gökyüzünde parlayan bir yıldız gibi. Bu yıldız sana yol gösteriyor. Bazen hayat karanlık görünebilir ama yıldızlar hep vardır, sadece bulutların arkasına saklanırlar. Senin de önünde güzel günler var, sadece biraz sabır. {symbol}, sana umudunu kaybetmemen gerektiğini fısıldıyor. Çünkü güzel şeyler, en ummadığın anda karşına çıkar.",
+            
+            "Kahve telveleri bir hikaye anlatıyor {name}. Bu hikayede {symbol} başrolde. {symbol}, aslında bir kahraman. Senin gibi. Hayat bazen zorluklar çıkarır karşına ama sen tıpkı {symbol} gibi güçlü durursun. Önümüzdeki günlerde, belki de küçük bir zorluk yaşayacaksın. Ama merak etme, {symbol} gibi sen de bunun üstesinden geleceksin. Ve sonunda, her şey çok güzel olacak.",
+            
+            "{name}, {symbol} sana bir şarkı söylüyor. Bu şarkı, hayatın melodisi. Bazen hızlı, bazen yavaş. Ama her zaman güzel. {symbol} gibi, sen de bu melodinin bir parçasısın. Önümüzdeki günlerde, belki de seni çok etkileyecek bir müzik duyacaksın. Ya da belki bir şarkı sana birini hatırlatacak. Müziğin gücüyle, kendini daha iyi hissedeceksin.",
+            
+            "Dinle {name}, {symbol} sana bir hikaye anlatıyor. Bu hikaye, aslında senin hikayen. Ne kadar zorluk aştığını, ne kadar güçlü olduğunu anlatıyor. {symbol} gibi, sen de bu hikayenin kahramanısın. Önümüzdeki günlerde, belki de geçmişte yaptığın bir şeyin karşılığını alacaksın. İyi bir şey yaptıysan, iyi geri dönecek.",
+            
+            "{name}, fincanında {symbol} belirdi. Bu, sana bir dileğin habercisi. Belki de uzun zamandır bir dileğin var, gerçekleşmesini bekliyorsun. {symbol} sana, dileklerin aslında gerçek olabileceğini hatırlatıyor. Yeter ki inan. Önümüzdeki günlerde, belki de küçük bir mucize yaşayacaksın. Bu mucize, yüzünü güldürecek.",
+            
+            "{name}, {symbol} sana bir bilgelik fısıldıyor. Diyor ki: 'Hayat bir fincan kahve gibidir, nasıl demlediğine bağlı.' Sen de hayatını güzel şeylerle demle. Sevgiyle, arkadaşlıkla, kahkahayla. {symbol} gibi, sen de hayatın tadını çıkar. Önümüzdeki günlerde, belki de bu bilgeliği hayatında uygulayacak bir fırsat bulacaksın.",
+            
+            "Bak {name}, {symbol} fincanında ışıldıyor. Bu, sana bir umudun habercisi. Bazen her şey karanlık görünebilir ama {symbol} gibi, umut hep vardır. Umudunu kaybetme. Önümüzdeki günlerde, belki de sana umut verecek bir olay yaşayacaksın. Bu olay, sana her şeyin düzeleceğini gösterecek.",
+            
+            "{name}, {symbol} sana bir sürpriz hazırlıyor. Bu sürpriz, belki de çok yakında. Ne olacağını bilmiyorum ama {symbol} gibi güzel olacağı kesin. Belki bir hediye, belki bir haber, belki de bir kahve daveti. Sürprizlere açık ol, çünkü hayat güzel sürprizlerle dolu."
+        ];
+
+        function getSymbolName(symbol) {
+            const names = {
+                animal: 'sadık dost', money: 'bereket', letter: 'müjde',
+                alien: 'uzaylı', star: 'şans', coffee: 'kahve'
+            };
+            return names[symbol] || symbol;
+        }
+
+        function getSymbolIcon(symbol) {
+            const icons = {
+                animal: '🐕', money: '💰', letter: '✉️',
+                alien: '👽', star: '⭐', coffee: '☕'
+            };
+            return icons[symbol] || '❓';
+        }
+
+        // ========== KAHVE FALI ==========
+        document.getElementById('cupTrigger').addEventListener('click', function() {
+            if(userData.fortuneCount > 0 && userData.lastTimerValue > 0) {
+                alert(`⏳ ${Math.floor(userData.lastTimerValue/60)}:${(userData.lastTimerValue%60).toString().padStart(2,'0')} dakika beklemen gerekiyor!`);
+                return;
+            }
+            
+            this.classList.add('shake');
+            setTimeout(() => this.classList.remove('shake'), 300);
+            
+            const symbols = ['animal', 'money', 'letter', 'alien', 'star', 'coffee'];
+            const symbol = symbols[Math.floor(Math.random() * symbols.length)];
+            const fortune = fortuneLibrary[Math.floor(Math.random() * fortuneLibrary.length)]
+                .replace(/{name}/g, userData.name)
+                .replace(/{symbol}/g, getSymbolName(symbol));
+            
+            document.getElementById('dailyFortune').innerHTML = fortune;
+            
+            userData.fortuneCount++;
+            
+            const today = new Date().toDateString();
+            if(userData.lastFortuneDate === today) {
+                userData.streak++;
+            } else {
+                userData.streak = 1;
+            }
+            userData.lastFortuneDate = today;
+            
+            if(!userData.collectedSymbols.includes(symbol)) {
+                userData.collectedSymbols.push(symbol);
+            }
+            
+            // Hikaye güncelle
+            const storyMessage = storyMessages[Math.floor(Math.random() * storyMessages.length)]
+                .replace(/{name}/g, userData.name)
+                .replace(/{symbol}/g, getSymbolName(symbol));
+            userData.storyText = storyMessage;
+            document.getElementById('storyContent').innerHTML = storyMessage;
+            
+            const randomChapter = Math.floor(Math.random() * 10) + 1;
+            document.getElementById('storyProgress').textContent = `[Bölüm ${randomChapter}/10]`;
+            
+            // Arşive ekle
+            const now = new Date().toLocaleString();
+            userData.archive.unshift({ 
+                date: now, 
+                fortune: fortune.substring(0, 70) + '...' 
+            });
+            
+            // Tortu biriktir
+            document.getElementById('coffeeGrounds').style.height = Math.min(userData.fortuneCount * 2, 70) + '%';
+            
+            // İstatistikleri güncelle
+            updateUI();
+            
+            // İlk fal hariç süre başlat - 3 DAKİKA (180 saniye)
+            if(userData.fortuneCount > 0) {
+                userData.lastTimerValue = 180; // 3 dakika
+                updateTimerDisplay();
+            }
+            
+            checkAchievements();
+            saveUserData();
+        });
+
+        // KAHVE BUTONU - FAL HİKAYEN ALTINDA
+        document.getElementById('coffeeInviteButton').addEventListener('click', function() {
+            const messages = [
+                `☕ Harika ${userData.name}! Seninle kahve içmek isterim. Ne zaman müsait? Belki yarın öğleden sonra?`,
+                `☕ ${userData.name}, bir fincan kahve içmek için harika bir gün! Karar senin: Nerede, ne zaman?`,
+                `☕ Bugün kahve içsek mi ${userData.name}? Bir kedi kafesi olabilir, hem Minnoş da sevinir!`,
+                `☕ Uzun zamandır kahve içmemiştik ${userData.name}. Bu hafta sonu fırsatın var mı?`,
+                `☕ ${userData.name}, kahve falın çok güzel çıktı! Bunu gerçek kahve eşliğinde kutlamalıyız.`,
+                `☕ Bir fincan kahve, güzel bir sohbet ve bol bol gülücük... ${userData.name}, katılır mısın?`
+            ];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('catMessage').innerHTML = randomMessage;
+        });
+
+        document.querySelectorAll('.surprise-item').forEach(card => {
+            card.addEventListener('click', function() {
+                const symbol = this.dataset.surprise;
+                document.getElementById('messageBox').innerHTML = 
+                    `${getSymbolIcon(symbol)} ${getSymbolName(symbol)} sembolü çok güzel! Falında çıkması iyiye işaret.`;
+            });
+        });
+
+        // ========== BAŞARI KONTROLÜ ==========
+        function checkAchievements() {
+            const hour = new Date().getHours();
+            
+            if(hour === 3 && !userData.achievements.nightOwl) {
+                userData.achievements.nightOwl = true;
+                showAchievement('Gece Kuşu', 'Gece 3\'te fal baktın! 🌙');
+            }
+            if(userData.fortuneCount >= 100 && !userData.achievements.fortuneAddict) {
+                userData.achievements.fortuneAddict = true;
+                showAchievement('Fal Kolik', '100 fal baktın! ☕');
+            }
+            const today = new Date().toDateString();
+            const todayCount = userData.archive.filter(f => f.date.includes(today)).length;
+            if(todayCount >= 10 && !userData.achievements.coffeeAddict) {
+                userData.achievements.coffeeAddict = true;
+                showAchievement('Kahve Tiryakisi', 'Bir günde 10 fal! ⚡');
+            }
+            if(userData.collectedSymbols.length >= 6 && !userData.achievements.master) {
+                userData.achievements.master = true;
+                showAchievement('Ustalık Eseri', 'Tüm sembolleri topladın! 👑');
+            }
+            
+            updateAchievementsUI();
+        }
+
+        function showAchievement(title, text) {
+            alert(`🏆 BAŞARI KAZANILDI!\n${title}\n${text}`);
+        }
+
+        function updateAchievementsUI() {
+            const achievements = {
+                achievement1: userData.achievements.nightOwl,
+                achievement2: userData.achievements.fortuneAddict,
+                achievement3: userData.achievements.coffeeAddict,
+                achievement4: userData.achievements.master
+            };
+            for(let [id, unlocked] of Object.entries(achievements)) {
+                const el = document.getElementById(id);
+                if(el) {
+                    if(unlocked) el.classList.add('unlocked');
+                    else el.classList.remove('unlocked');
+                }
+            }
+        }
+
+        function updateUI() {
+            document.getElementById('fortuneCount').textContent = userData.fortuneCount;
+            document.getElementById('streakCount').textContent = userData.streak;
+            document.getElementById('symbolCount').textContent = userData.collectedSymbols.length;
+            
+            // ARŞİVİ GÖSTER
+            const archiveList = document.getElementById('archiveList');
+            if(userData.archive.length > 0) {
+                archiveList.innerHTML = userData.archive.slice(0, 6).map(item => 
+                    `<div class="archive-item">📅 ${item.date}<br>${item.fortune}</div>`
+                ).join('');
+            } else {
+                archiveList.innerHTML = '<div class="archive-item">Henüz fal yok</div>';
+            }
+        }
+
+        // ========== TAROT ==========
+        const tarotCards = [
+            { name: "Kader", icon: "🎭" }, { name: "Ay", icon: "🌙" }, { name: "Güneş", icon: "☀️" },
+            { name: "Yıldız", icon: "⭐" }, { name: "Adalet", icon: "⚖️" }, { name: "Dünya", icon: "🌍" },
+            { name: "Güç", icon: "🦁" }, { name: "Bilge", icon: "🧙" }, { name: "Aşk", icon: "💖" }
+        ];
+
+        const cardMeanings = {
+            "Kader": ["Kaderin sana güzel sürprizler hazırlıyor.", "Yeni bir başlangıç yapmak için doğru zamandasın.", "Kader çarkı dönüyor, yakında önemli bir karar vermen gerekebilir.", "Kader seni doğru yola yönlendiriyor.", "Bazı şeylerin olması için zaman gerekiyor, sabırlı ol."],
+            "Ay": ["Sezgilerin kuvvetli, iç sesini dinle.", "Gizli kalmış sırlar ortaya çıkabilir.", "Duygusal dalgalanmalar yaşayabilirsin ama geçecek.", "Rüyaların önemli mesajlar taşıyor.", "Bilinmeyen bir yolculuğa çıkabilirsin, cesur ol."],
+            "Güneş": ["Aydınlık günler seni bekliyor.", "Başarı ve mutluluk kapında.", "Güneş gibi parlayacaksın, yeni bir işte büyük başarı.", "Sağlığın yerine gelecek, enerji dolu günler yakın.", "Evlilik veya ciddi bir ilişki habercisi olabilir."],
+            "Yıldız": ["Umutların gerçek oluyor, hayallerine bir adım daha yaklaştın.", "Yıldızlar sana yol gösteriyor, yönünü şaşırma.", "Yeni bir umut doğacak, hiç beklemediğin bir yerden yardım gelecek.", "Sanat ve yaratıcılık konularında başarılı olacaksın.", "Ruhsal bir yolculuğa çıkabilirsin."],
+            "Adalet": ["Hak ettiğin karşılığı alacaksın, doğru yoldasın.", "Bir konuda karar vermen gerekecek, adil ol.", "Adalet yerini bulacak, bir konu netliğe kavuşacak.", "Karma yasası işliyor, ne ekersen onu biçeceksin.", "Dürüstlüğün seni başarıya götürecek."],
+            "Dünya": ["Başarı ve tamamlanma seni bekliyor, bir döngü kapanıyor.", "Hayallerine ulaştın, kutlama zamanı!", "Yurt dışı veya seyahat haberleri gelebilir.", "Bir projeni tamamlayacak ve meyvelerini toplayacaksın.", "Kariyerinde zirveye ulaşabilirsin."],
+            "Güç": ["İçindeki gücü keşfedeceksin, zorlukların üstesinden geleceksin.", "Cesaretinle her engeli aşacaksın, korkma!", "Sabırlı ol, güç sakin kalmakta gizli.", "Hastalığı yenecek gücün var.", "Bir konuda direnmen gerekiyor, pes etme."],
+            "Bilge": ["Bilgelik zamanı, önemli bir ders alacaksın.", "Bir bilgeyle karşılaşabilir veya önemli bir kitap okuyabilirsin.", "Eğitim veya öğrenimle ilgili gelişmeler olacak.", "Yaşlı birinden iyi bir tavsiye alabilirsin.", "Kendini geliştirmek için doğru zaman."],
+            "Aşk": ["Aşk kapını çalıyor, yeni bir ilişki veya mevcut ilişkinde güzellikler.", "Kalbin açılıyor, sevgiyi hayatına alma zamanı.", "Birisi sana karşı çok güçlü hisler besliyor.", "İlişkin varsa daha da derinleşecek, evlilik gündeme gelebilir.", "Aşk hayatında hareketli günler seni bekliyor."]
+        };
+
+        const generalReadings = [
+            "Bu üç kart, hayatında büyük bir değişimin habercisi. Yakında karşına çıkacak fırsatları değerlendir.",
+            "Kartların uyumu harika! Aşk, para ve mutluluk bir arada geliyor.",
+            "Biraz sabırlı olmalısın. İstediklerin olacak ama zamanla.",
+            "Kendine güven. İçindeki gücü keşfetme zamanı.",
+            "Yeni bir başlangıca hazır ol. Hayatın bambaşka bir yöne evrilecek.",
+            "Geçmişte yaşadıkların seni bugüne hazırladı. Artık daha güçlüsün.",
+            "Duygusal bir dönem seni bekliyor. Ama güzel şeyler olacak.",
+            "Para ve kariyer konularında şanslı bir döneme giriyorsun.",
+            "Bir yolculuk veya taşınma gündeminde olabilir.",
+            "Eski bir dostla yeniden bağlantı kurabilirsin."
+        ];
+
+        let selectedCards = [];
+        let currentCards = [...tarotCards];
+
+        function initTarot() {
+            const grid = document.getElementById('tarotGrid');
+            grid.innerHTML = '';
+            for(let i = 0; i < 9; i++) {
+                const card = document.createElement('div');
+                card.className = 'tarot-card';
+                card.dataset.index = i;
+                card.innerHTML = '❓';
+                card.onclick = () => selectTarotCard(i, card);
+                grid.appendChild(card);
+            }
+        }
+
+        function shuffleTarot() {
+            currentCards = [...tarotCards].sort(() => Math.random() - 0.5);
+            selectedCards = [];
+            const cards = document.querySelectorAll('.tarot-card');
+            cards.forEach(card => {
+                card.innerHTML = '❓';
+                card.classList.remove('revealed');
+            });
+            document.getElementById('tarotReading').innerHTML = '3 kart seç...';
+        }
+
+        function selectTarotCard(index, element) {
+            if(selectedCards.includes(index)) { alert('Bu kartı zaten seçtin!'); return; }
+            if(selectedCards.length >= 3) { alert('En fazla 3 kart seçebilirsin!'); return; }
+            
+            selectedCards.push(index);
+            element.innerHTML = currentCards[index].icon;
+            element.classList.add('revealed');
+            
+            if(selectedCards.length === 3) {
+                const cards = selectedCards.map(i => currentCards[i]);
+                const card1Meaning = cardMeanings[cards[0].name][Math.floor(Math.random() * 5)];
+                const card2Meaning = cardMeanings[cards[1].name][Math.floor(Math.random() * 5)];
+                const card3Meaning = cardMeanings[cards[2].name][Math.floor(Math.random() * 5)];
+                const generalReading = generalReadings[Math.floor(Math.random() * generalReadings.length)];
+                
+                let reading = `<h3 style="color: var(--tarot-purple);">🔮 ${userData.name} için Tarot</h3>`;
+                reading += `<p><strong>🌟 Geçmiş:</strong> ${cards[0].name} - ${card1Meaning}</p>`;
+                reading += `<p><strong>💫 Şimdi:</strong> ${cards[1].name} - ${card2Meaning}</p>`;
+                reading += `<p><strong>✨ Gelecek:</strong> ${cards[2].name} - ${card3Meaning}</p>`;
+                reading += `<p><strong>🔮 Genel:</strong> ${generalReading}</p>`;
+                
+                document.getElementById('tarotReading').innerHTML = reading;
+            }
+        }
+
+        // ========== 15 MASAL ==========
+        const stories = [
+            { title: "Pamuk Prenses", icon: "👸", content: "Bir varmış bir yokmuş, evvel zaman içinde kalbur saman içinde uzak diyarlardan birinde kışın hiç eksik olmadığı görkemli bir krallık varmış. Bu krallığın yüksek kuleli bir sarayı, kristal gibi parlayan gölleri ve karla kaplı ormanları varmış. O sarayda iyi kalpli ama biraz yalnız bir kraliçe yaşarmış. En büyük dileği pamuk gibi beyaz tenli, kan kırmızısı dudaklı ve abanoz gibi siyah saçlı bir kız çocuğuna sahip olmakmış. Bir kış günü penceresinin kenarında oturmuş kar tanelerini izlerken dalgınlıkla iğne parmağına batmış, karın üzerine üç damla kan düşmüş. O an içinden “Keşke kar kadar beyaz, kan kadar kırmızı dudaklı ve abanoz kadar siyah saçlı bir kızım olsa,” diye geçirmiş. Dileği kabul olmuş ve kısa bir süre sonra bir kız çocuğu dünyaya gelmiş. Ona Pamuk Prenses adını vermişler. Ancak ne yazık ki kraliçe, kızını kucağına aldıktan kısa süre sonra hayata gözlerini yummuş. Kral kızına hem anne hem baba olmaya çalışmış ama yıllar geçtikçe sarayın sessizliği artmış, sonunda yeniden evlenmiş. Yeni kraliçe güzelliğiyle dillere destanmış fakat kalbi kıskançlıkla doluymuş. En kıymetli eşyası sihirli aynasıymış. Her sabah aynanın karşısına geçer, “Ayna ayna söyle bana, var mı benden güzeli bu dünyada?” diye sorarmış. Ayna uzun süre “Sen güzelsin kraliçem,” dermiş ama Pamuk Prenses büyüyüp genç bir kız olduğunda cevap değişmiş: “Sen güzelsin kraliçem ama Pamuk Prenses senden daha güzel.” Bunu duyan kraliçenin içini öfke kaplamış. Bir avcıyı çağırıp Pamuk Prenses’i ormana götürmesini ve öldürmesini emretmiş. Avcı kızı ormanın derinliklerine götürmüş ama masum yüzüne bakınca kıyamamış, “Kaç ve bir daha saraya dönme,” diyerek onu serbest bırakmış. Pamuk Prenses korku içinde ormanda koşmuş, yorulup ağlamaya başlamış. Tam umudunu kaybetmişken küçük bir kulübe görmüş. İçeri girdiğinde her şeyin minicik olduğunu fark etmiş; yedi küçük sandalye, yedi küçük tabak ve yedi küçük yatak varmış. Yorgunluktan bir yatağa uzanmış ve uyuyakalmış. Akşam olduğunda kulübenin sahipleri olan yedi cüceler eve dönmüş ve Pamuk Prenses’i görünce şaşırmışlar. Onun masumiyetine inanıp kalmasına izin vermişler. Pamuk Prenses günlerini evi temizleyerek, yemek yaparak ve cücelerle dostça yaşayarak geçirmiş. Ancak sarayda ayna yine konuşmuş ve kraliçeye Pamuk Prenses’in yaşadığını söylemiş. Kraliçe üç kez kılık değiştirerek ormana gitmiş. İlkinde sıkı bir korse bağlamış, cüceler yetişip kurtarmış. İkincisinde zehirli bir tarak vermiş, yine cüceler yardım etmiş. Sonunda en güçlü zehri kullanarak yarısı kırmızı yarısı beyaz bir elma hazırlamış. Yaşlı bir kadın kılığına girip Pamuk Prenses’e elmayı uzatmış. Pamuk Prenses bir ısırık alır almaz yere yığılmış ve derin bir uykuya dalmış. Cüceler onu camdan bir tabuta koyup ormanın ortasına yerleştirmişler. Günler geçmiş, kimse onu uyandıramamış. Bir gün bir prens ormandan geçerken tabutu görmüş ve Pamuk Prenses’in güzelliğine hayran kalmış. Onu sarayına götürmek istemişler, tabut taşınırken sarsılmış ve Pamuk Prenses’in boğazındaki zehirli elma parçası çıkmış. Pamuk Prenses gözlerini açmış, cüceler sevinçten havalara uçmuş. Prens ona evlenme teklif etmiş, Pamuk Prenses kabul etmiş. Sarayda büyük bir düğün yapılmış. Kötü kraliçe de davet edilmiş ama Pamuk Prenses’in yaşadığını görünce korkuyla kaçmış ve bir daha kimse onu görmemiş. Pamuk Prenses ve prens uzun yıllar adaletle hüküm sürmüş, Pamuk Prenses iyiliğin ve merhametin gerçek güzellik olduğunu herkese göstermiş. Gökten üç elma düşmüş; biri masalı anlatana, biri dinleyene, biri de iyiliğin değerini bilene." },
+            { title: "Pinokyo", icon: "🪀", content: "Bir zamanlar, İtalya’nın küçük ve şirin bir kasabasında Geppetto adında yaşlı bir marangoz yaşarmış. Küçük atölyesinde sabahın ilk ışıklarından gecenin geç saatlerine kadar çalışır, tahtaya şekil verir, oyuncaklar yaparmış ama kalbindeki yalnızlık hiç geçmezmiş. Çocuk seslerini uzaktan duydukça içi burkulur, “Keşke benim de bir çocuğum olsaydı,” diye iç geçirirmiş. Bir gün eline geçen düzgün bir çam kütüğüne bakmış ve “Seni öyle bir kukla yapacağım ki sanki canlı gibi olacaksın,” demiş. Günlerce uğraşmış, gözlerini sevgiyle oymuş, saçlarını şekillendirmiş, küçük ayakkabılar yapmış. Sonunda kukla hazır olmuş ve ona Pinokyo adını vermiş. O gece Geppetto dua ederek uykuya dalmış. Ay ışığı pencereden süzülürken mavi bir peri belirmiş. “Geppetto iyi kalpli bir insan, dileğini yerine getireceğim,” demiş ve asasını kuklaya doğru sallamış. Bir anda Pinokyo’nun tahta gözleri parlamış, kolları kıpırdamış ve “Babacığım!” diye seslenmiş. Geppetto sevinçten gözyaşlarına boğulmuş. Ancak peri, “Pinokyo, sen hâlâ tahtadansın. Gerçek bir çocuk olmak istiyorsan iyi kalpli, dürüst ve cesur olmalısın. Eğer yalan söylersen burnun uzayacak,” diye uyarmış. Ertesi sabah Geppetto Pinokyo’yu okula göndermiş ve “Oku, öğren, iyi bir çocuk ol,” demiş. Pinokyo neşeyle yola koyulmuş ama yolda kurnaz Kedi ile sinsi Tilki’yle karşılaşmış. Ona tatlı sözler söyleyip “Okula gitmek sıkıcıdır, gel seni eğlenceli bir yere götürelim,” demişler. Pinokyo kanmış ve kukla tiyatrosuna gitmiş. Sahneye çıkmış, dans etmiş, şarkılar söylemiş, herkes onu alkışlamış. Fakat tiyatronun sahibi onu para kazanmak için kullanmak istemiş ve kafese kapatmış. O sırada mavi peri belirmiş ve “Pinokyo, buraya nasıl geldin?” diye sormuş. Pinokyo korkuyla “Hiçbir şey olmadı, sadece geziyordum,” diye yalan söylemiş. O anda burnu uzamış, uzamış, uzamış; o kadar uzamış ki kapıdan çıkamaz olmuş. Pinokyo ağlamaya başlamış, “Üzgünüm peri, yalan söyledim, beni affet,” demiş. Peri onun pişmanlığını görünce affetmiş ve burnu eski haline dönmüş. Pinokyo o günden sonra doğruyu söylemenin ne kadar önemli olduğunu anlamış, babasına dönmüş ve söz vermiş: iyi kalpli, dürüst ve cesur bir çocuk olacakmış. Çünkü ancak o zaman gerçek bir çocuk olabileceğini biliyormuş." },
+            { title: "Rapunzel", icon: "🌱", content: "Bir varmış bir yokmuş, evvel zaman içinde uzak bir diyarda çocuk hasreti çeken bir karı koca yaşarmış. Yıllarca dua etmişler, sonunda kadın hamile kalmış ama hamileliği boyunca yandaki yüksek duvarlarla çevrili bahçede yetişen yemyeşil maydanozları canı çok istemiş. O bahçe kötü kalpli bir cadıya aitmiş ve kimse oraya girmeye cesaret edemezmiş. Kadının isteği günden güne artınca kocası çaresiz kalmış, bir gece gizlice bahçeye girip bir demet maydanoz koparmış. Ancak tam çıkacakken cadı onu yakalamış. Gözleri öfkeyle parlayan cadı, “Bahçemden çalmaya nasıl cesaret edersin?” diye bağırmış. Adam titreyerek karısının aşerdiğini söylemiş. Cadı sinsice gülmüş ve “Seni affederim ama doğacak çocuğu bana vereceksin,” demiş. Adam korkudan kabul etmiş. Zamanı gelince altın saçlı bir kız bebek dünyaya gelmiş. Cadı gelip bebeği almış ve ona Rapunzel adını vermiş. Rapunzel büyüdükçe güzelliği dillere destan olmuş; altın sarısı saçları güneş gibi parlıyor, yere kadar uzuyormuş. Cadı onu kimse görmesin diye ormanın ortasında kapısı olmayan yüksek bir kuleye kapatmış. Kuleye çıkmanın tek yolu Rapunzel’in saçlarıymış. Cadı her gelişinde kulenin dibinde durup “Rapunzel, Rapunzel, saçlarını sarkıt!” diye seslenirmiş, Rapunzel de upuzun saçlarını aşağı bırakır, cadı saçlara tutunup yukarı tırmanırmış. Günlerden bir gün yakışıklı bir prens ormanda dolaşırken kuleden gelen berrak ve hüzünlü şarkı sesini duymuş. Merakla yaklaşmış, saklanıp beklemiş ve cadının gelişini görmüş. “Rapunzel, Rapunzel, saçlarını sarkıt!” sözleriyle altın saçların aşağı süzüldüğünü hayretle izlemiş. Cadı gidince prens cesaretini toplamış ve aynı sözleri söylemiş. Rapunzel saçlarını sarkıtmış, prens yukarı tırmanmış. İlk anda Rapunzel korkmuş çünkü hayatında ilk kez cadıdan başka birini görmüş, ama prensin nazik ve sıcak tavrı onu sakinleştirmiş. Günler geçtikçe prens gizlice kuleye gelmiş, Rapunzel’le konuşmuş, ona dış dünyanın güzelliklerini anlatmış. Rapunzel umutla dolmuş, kalbi ilk kez özgürlük hayali kurmuş. İkisi birbirlerine aşık olmuş ve bir gün birlikte kaçıp yeni bir hayat kurmaya karar vermişler; çünkü gerçek sevginin ve cesaretin en yüksek kuleleri bile aşabileceğini anlamışlarmış." },
+            { title: "Külkedisi", icon: "👠", content: "Bir zamanlar uzak bir ülkede annesini küçük yaşta kaybetmiş güzel mi güzel bir kız yaşarmış. Babası bir süre sonra yeniden evlenmiş ama üvey annesi kibirli ve kalpsiz biriymiş, onun da iki şımarık kızı varmış. Babası sık sık seyahate çıktığı için evde olan biteni bilmezmiş. Üvey anne ve kızları Külkedisi’ne hizmetçi gibi davranır, en ağır işleri ona yaptırırlarmış; sabah erkenden kalkar, evi temizler, yemek yapar, çamaşır yıkar, akşam olduğunda ise şöminenin yanında, kül içinde uyurmuş. Elbiseleri eski ve yıpranmış olduğu için herkes ona Külkedisi dermiş. O ise tüm zorluklara rağmen kalbini karartmaz, hayal kurmaktan vazgeçmezmiş. Günlerden bir gün saraydan haber gelmiş: Kral büyük bir balo düzenleyecek, prens evleneceği kızı bu baloda seçecekmiş. Üvey anne ve kızları sevinçle hazırlanırken Külkedisi’ne en zor işleri vermişler ve “Sen bu halinle baloya gidemezsin, evde kalıp temizlik yap,” demişler. Külkedisi gözyaşlarını tutamamış, bahçeye çıkıp ağlamaya başlamış. Tam o sırada parlak bir ışık belirmiş ve iyi kalpli bir peri ortaya çıkmış. “Üzülme Külkedisi, iyiliğin karşılıksız kalmaz, sen de baloya gideceksin,” demiş. Bir balkabağını altın işlemeli bir arabaya, fareleri güçlü atlara, kertenkeleleri zarif uşaklara dönüştürmüş. Külkedisi’nin yırtık elbisesi bir anda ışıltılı, masmavi bir balo elbisesine dönüşmüş, ayağına da camdan zarif ayakkabılar giydirmiş. Ancak peri ciddi bir sesle, “Gece yarısı tam on ikide büyü bozulur, o zamana kadar dönmüş olmalısın,” diye uyarmış. Külkedisi saraya vardığında herkes onun güzelliğine hayran kalmış, prens onu görür görmez kalbinin hızla çarptığını hissetmiş ve bütün gece yalnızca onunla dans etmiş. Külkedisi hayatında ilk kez bu kadar mutluymuş, fakat saatler hızla ilerlemiş. Tam sarayın saat kulesi on ikiyi vururken büyünün bozulacağını hatırlamış ve apar topar kaçmaya başlamış. Merdivenlerden inerken cam ayakkabılarından biri ayağından çıkıp düşmüş ama durmaya cesaret edememiş. Prens arkasından yetişememiş, elinde sadece o cam ayakkabı kalmış. O andan sonra prens, ayakkabının sahibini bulmaya kararlıymış çünkü kalbi artık yalnızca o gizemli kıza aitmiş." },
+            { title: "Uyuyan Güzel", icon: "🏰", content: "Bir varmış bir yokmuş, uzak bir krallıkta uzun yıllar boyunca çocuk özlemi çeken bir kral ile kraliçe yaşarmış. Günler dualarla, geceler umutla geçermiş. Sonunda dilekleri kabul olmuş ve bir kız çocukları dünyaya gelmiş. Krallıkta sevinç çanları çalmış, herkes sokaklara dökülmüş. Kral ve kraliçe bu mutluluğu kutlamak için görkemli bir şölen düzenlemişler. Ülkede 13 iyi kalpli peri varmış ancak sarayda sadece 12 altın tabak bulunduğu için yalnızca 12 periyi davet etmişler, 13. peri unutulmuş. Şölende periler sırayla bebeğe hediyelerini sunmuş; biri eşsiz bir güzellik, biri keskin bir zeka, biri tatlı bir ses, biri zarafet, biri neşe vermiş. Tam 11. peri hediyesini vermişken salonun kapıları büyük bir gürültüyle açılmış ve davet edilmeyen 13. peri öfkeyle içeri girmiş. “Beni çağırmadınız öyle mi? O halde ben de hediyemi veriyorum!” diye haykırmış. Salon buz kesmiş. “Prenses 15 yaşına bastığında bir iğneye batacak ve ölecek!” demiş. Herkes dehşete kapılmış. Neyse ki 12. peri henüz hediyesini vermemişmiş. Hemen öne çıkıp, “Büyüyü tamamen bozamam ama hafifletebilirim. Prenses ölmeyecek, sadece 100 yıl sürecek derin bir uykuya dalacak ve bir prensin öpücüğüyle uyanacak,” demiş. Kral korkuyla ülkedeki tüm iğneleri, çıkrıkları ve dikiş aletlerini toplatıp yaktırmış. Yıllar huzur içinde geçmiş, prenses güzelliği ve neşesiyle sarayı aydınlatmış. Ancak 15. yaş gününde sarayın eski ve unutulmuş bir kulesine çıkmış. Orada yaşlı bir kadının çıkrıkla ip eğirdiğini görmüş. Daha önce hiç böyle bir şey görmediği için merakla yaklaşmış, iğneye dokunmuş ve tam o anda parmağına batmış. Lanet gerçekleşmiş, prenses yere yığılmış ve derin bir uykuya dalmış. Aynı anda saraydaki herkes, hizmetkârlar, muhafızlar, aşçılar hatta hayvanlar bile uykuya kapılmış. Sarayın etrafını kalın dikenli güller sarmış, yıllar geçtikçe dikenler öyle büyümüş ki saray neredeyse görünmez olmuş. Nice prensler o kalın dikenleri aşmaya çalışmış ama ya geri dönmüş ya da dikenlere takılıp vazgeçmiş. Tam yüz yıl dolduğunda cesur bir prens o krallığın efsanesini duymuş ve denemeye karar vermiş. Dikenli ormana yaklaştığında güller mucizevi bir şekilde iki yana açılmış, ona yol vermiş. Prens saraya girmiş, her yerde uyuyan insanları görmüş ve sonunda kulede uyuyan prensesi bulmuş. Prenses öyle güzel görünüyormuş ki zaman ona dokunmamış gibiydi. Prens eğilmiş ve usulca yanağına bir öpücük kondurmuş. O anda büyü bozulmuş, prenses gözlerini açmış, sarayda herkes bir bir uyanmış, saatler yeniden işlemeye başlamış. Kral ve kraliçe şaşkınlık ve mutluluk içinde kızlarına sarılmış. Krallıkta büyük bir düğün yapılmış, şarkılar söylenmiş, günlerce şölenler düzenlenmiş. Prenses ve prens uzun yıllar adaletle hüküm sürmüşler ve o günden sonra krallıkta umut hiç eksik olmamış. Gökten üç elma düşmüş; biri masalı anlatana, biri dinleyene, biri de sabrın sonunda mutlaka bir mucize olduğuna inanana." },
+            { title: "Kırmızı Başlıklı", icon: "🐺", content: "Bir zamanlar küçük bir köyde, kırmızı başlığı yüzünden herkesin Kırmızı Başlıklı Kız dediği neşeli bir kız yaşarmış. Saçları güneş gibi parlak, gözleri merak doluymuş. Bir gün annesi ona bir sepet hazırlamış; içine taze yapılmış pasta, biraz bal ve sıcak çörekler koymuş. “Bak,” demiş annesi ciddi bir sesle, “Babaannen hasta. Bu sepeti ona götür ama sakın ormanda oyalanma, yabancılarla konuşma ve doğruca git.” Kırmızı Başlıklı Kız söz vermiş, kırmızı pelerinini takmış ve yola çıkmış. Orman başta çok sakinmiş; kuşlar ötüyor, rüzgâr yaprakları hışırdatıyormuş. Ancak küçük kız çiçekleri görünce dayanamamış, “Babaannem bunlara bayılır,” diyerek yol kenarında çiçek toplamaya başlamış. O sırada sinsi bir kurt çalılıkların arasından çıkmış. “Nereye gidiyorsun küçük kız?” diye sormuş. Kırmızı Başlıklı Kız korkmadan, “Hasta babaanneme gidiyorum, ona yiyecek götürüyorum,” demiş. Kurt kurnazca düşünmüş ve “Ne güzel! Ama bak şurada daha güzel çiçekler var, babaannen çok sevinir,” diyerek onu oyalamış. Sonra da kestirme bir yoldan hızla babaannenin evine gitmiş. Kapıyı çalmış. “Kim o?” diye sormuş babaannesi titrek bir sesle. “Ben Kırmızı Başlıklı Kız, sana yiyecek getirdim,” diye seslenmiş kurt ince bir sesle. Babaannesi “Kapı açık yavrum, gir,” demiş. Kurt içeri dalmış ve zavallı kadını bir lokmada yutuvermiş. Sonra onun geceliğini ve başlığını giymiş, yatağa uzanmış ve beklemeye başlamış. Bir süre sonra Kırmızı Başlıklı Kız gelmiş, kapıyı çalmış. İçeriden “Gir yavrum,” diye ses gelmiş. Kız içeri girmiş ama babaannesine bir tuhaflık sezmiş. “Babaanne, gözlerin neden bu kadar büyük?” diye sormuş. “Seni daha iyi görmek için,” demiş kurt. “Kulakların neden bu kadar büyük?” “Seni daha iyi duymak için.” “Peki dişlerin neden bu kadar büyük?” Kurt birden doğrulmuş ve “Seni daha iyi yemek için!” diye bağırmış. Tam o sırada ormandan geçen bir avcı içeriden gelen bağrışmaları duymuş. Kapıyı kırarak içeri girmiş ve kurdu görmüş. Baltasını kaldırmış ama bir an durup “Babaannen nerede?” diye düşünmüş. Kurdun karnının şiş olduğunu fark etmiş. Hemen makasıyla kurdun karnını kesmiş ve önce babaannesi, ardından da Kırmızı Başlıklı Kız sağ salim dışarı çıkmış. Avcı kurdun karnını büyük taşlarla doldurup tekrar dikmiş. Kurt uyandığında kaçmak istemiş ama taşların ağırlığıyla yere yığılmış ve bir daha kimseye zarar verememiş. Kırmızı Başlıklı Kız o günden sonra annesinin sözünü dinlemenin önemini anlamış, babaannesi de torununa sıkıca sarılmış. Köyde herkes bu olaydan ders almış; yabancılara güvenmemek ve büyüklerin öğütlerini dinlemek gerektiğini hiç unutmamışlar. Gökten üç elma düşmüş; biri masalı anlatana, biri dinleyene, biri de akıllı olmayı öğrenene." },
+            { title: "Küçük Deniz Kızı", icon: "🧜‍♀️", content: "Derin mavi denizlerin en dibinde mercan saraylardan oluşan görkemli bir krallık varmış ve bu krallığın hükümdarı deniz kralının altı güzel kızı varmış. En küçükleri diğerlerinden daha meraklı, daha hayalperestmiş; inci gibi teni, dalga gibi uzun saçları varmış. Ablaları gemi enkazlarından topladıkları eşyalarla eğlenirken o hep suyun üstündeki dünyayı düşünür, insanların nasıl yaşadığını merak edermiş. Büyükannesi ona, “On beş yaşına geldiğinde su yüzüne çıkıp insanları görebilirsin,” demiş. Nihayet beklediği gün gelmiş, küçük deniz kızı heyecanla su yüzüne çıkmış. Ay ışığı denizi gümüş gibi parlatırken uzakta bir gemide büyük bir kutlama olduğunu görmüş; prensin doğum günüymüş. Prens öyle yakışıklı ve neşeliymiş ki küçük deniz kızı onu görür görmez kalbinin hızlandığını hissetmiş. Tam o sırada gökyüzü kararmış, şiddetli bir fırtına kopmuş, dalgalar gemiyi parçalamış. Prens denize düşmüş. Küçük deniz kızı hiç düşünmeden ona doğru yüzmüş, onu kollarının arasına alıp kıyıya kadar taşımış. Sabahın ilk ışıklarıyla bir manastırdan gelen genç bir kız prensi bulana kadar saklanarak beklemiş. Prens gözlerini açtığında karşısında o genç kızı görmüş ve kendisini onun kurtardığını sanmış. Küçük deniz kızı büyük bir üzüntüyle denize dönmüş ama prensin yüzünü aklından çıkaramamış. Sonunda deniz cadısına gitmiş. Cadı karanlık mağarasında onu dinlemiş ve “Sana insan bacakları verebilirim ama her adımında bıçak saplanır gibi acı çekeceksin. Ayrıca prens seninle evlenmezse kalbin kırılır, ölür ve deniz köpüğüne dönüşürsün,” demiş. Küçük deniz kızı hiç tereddüt etmeden kabul etmiş, en güzel hazinesi olan büyülü sesini cadıya vermiş ve konuşma yeteneğini kaybetmiş. İksiri içtiğinde kuyruğu iki bacağa dönüşmüş ve sahile vurmuş. Prens onu bulmuş, güzelliğine ve zarafetine hayran kalmış, saraya götürmüş. Onu çok sevmiş ama hep hayatını kurtaran gizemli kızı aramış. Küçük deniz kızı konuşamadığı için gerçeği anlatamamış, sadece dans ederek ve gözleriyle sevgisini göstermiş. Günler sonra prens komşu ülkenin prensesiyle tanışmış; bu prenses, onu kıyıda bulan genç kızmış. Prens, kendisini kurtaranın o olduğuna inanarak onunla evlenmeye karar vermiş. Düğün gemide yapılmış. Küçük deniz kızı kalbi kırık halde güvertede durmuş, sabah olduğunda deniz köpüğüne dönüşeceğini bilerek son kez prense bakmış. Ablaları sudan yükselmiş ve cadıyla anlaşarak ona bir hançer getirmişler; “Eğer prensi öldürürsen tekrar deniz kızı olursun,” demişler. Ama küçük deniz kızı sevdiğine kıyamamış, hançeri denize atmış. Güneş doğarken kendini dalgaların arasına bırakmış ve bedeninin köpüğe dönüştüğünü hissetmiş. Fakat tam o anda hafiflediğini, yok olmadığını fark etmiş; iyiliği ve fedakârlığı sayesinde deniz köpüğü yerine rüzgârın kızı olmuş, gökyüzünde süzülen bir ruh haline gelmiş. Artık iyilik yaparak bir gün ölümsüz bir ruha kavuşma şansı varmış. Böylece küçük deniz kızı, gerçek sevginin sahip olmak değil, fedakârlık olduğunu tüm dünyaya göstermiş. Gökten üç damla su düşmüş; biri masalı anlatana, biri dinleyene, biri de kalbi temiz olana." },
+            { title: "Hansel ve Gretel", icon: "🌻", content: "Bir varmış bir yokmuş, büyük ve karanlık bir ormanın kenarında çok fakir bir oduncu, karısı ve iki çocuğu yaşarmış; çocukların adı Hansel ile Gretel’miş. Ülkede büyük bir kıtlık başlamış, ambarlar boşalmış, evde yiyecek kırıntısı bile kalmamış. Üvey anne bir gece fısıltıyla, “Çocukları ormana götürüp bırakalım, yoksa hepimiz açlıktan öleceğiz,” demiş. Hansel bu konuşmayı duymuş ama ses çıkarmamış. Ertesi sabah ormana giderlerken cebine küçük beyaz çakıl taşları doldurmuş ve yürüdükçe yere birer birer bırakmış. Babaları onları ormanın derinliklerinde bırakıp üzgün bir şekilde geri dönmüş. Gece olunca ay ışığı taşların üzerinde parlamış, Hansel ile Gretel taşları takip ederek evlerine dönmüşler. Üvey anne buna çok öfkelenmiş ama günler geçtikçe açlık daha da artmış. Bu kez kapıyı kilitlemişler, Hansel taş toplayamamış; cebine biraz ekmek kırıntısı koymuş ve yürürken yere serpiştirmiş. Fakat kuşlar gelip tüm kırıntıları yemiş. Çocuklar dönüş yolunu bulamamış, ormanda kaybolmuşlar. Günlerce aç ve yorgun dolaşmışlar, sonunda karşılarına tuhaf bir ev çıkmış; duvarları ekmekten, çatısı pastadan, pencereleri parlak şekerden yapılmışmış. Açlıktan gözleri dönmüş halde eve koşmuş, parçalar koparıp yemeye başlamışlar. Tam o sırada içerden yaşlı bir kadın çıkmış, tatlı bir sesle, “Merhaba yavrularım, içeri gelin, size sıcak yemek vereyim,” demiş. Ama bu kadın aslında çocukları yiyen kötü bir cadıymış. Onları içeri almış, Hansel’i demir parmaklıklı bir kafese kapatmış ve her gün onu besleyip şişmanlatmaya başlamış. Gretel’e ise ağır işler yaptırıyor, temizlik yaptırıyor, kazan kaynatmasını emrediyormuş. Cadı Hansel’in yeterince şişman olup olmadığını anlamak için her gün parmağını uzatmasını istermiş ama akıllı Hansel ona ince bir kemik uzatırmış, cadı gözleri iyi görmediği için onun zayıf kaldığını sanırmış. Günler sonra sabrı tükenen cadı Gretel’e, “Fırını yak, kardeşini pişireceğim,” demiş. Gretel korkmuş ama aklını kullanmış, “Fırın yeterince ısındı mı anlayamıyorum, bana gösterir misin?” demiş. Cadı eğilip fırına bakınca Gretel onu itmiş ve kapağı kapatmış. Cadı bir daha çıkamamış. Hansel’i kafesten kurtarmış, evdeki altın ve mücevherleri ceplerine doldurmuşlar. Ormandan çıkıp uzun uğraşlardan sonra evlerini bulmuşlar. Üvey annenin öldüğünü öğrenmişler, babaları ise onları görünce sevinçten ağlamış. Getirdikleri hazinelerle artık yoksulluk sona ermiş. Hansel ile Gretel bir daha asla ormanda kaybolmamış ve o günden sonra akıllarını kullanmanın ve kardeş olmanın gücünü hiç unutmamışlar. Gökten üç kırıntı düşmüş; biri masalı anlatana, biri dinleyene, biri de cesur ve akıllı olana." },
+            { title: "Çizmeli Kedi", icon: "🐱", content: "Bir varmış bir yokmuş, bir değirmencinin üç oğlu varmış. Değirmenci öldüğünde miras olarak büyük oğluna değirmeni, ortanca oğluna eşeği, en küçük oğluna ise sadece bir kedi kalmış. Küçük oğul bu paya çok üzülmüş, “Bir kedi bana ne kazandırabilir ki?” diye hayıflanmış. Tam o sırada kedi dile gelmiş: “Üzülmeyin efendim. Bana bir çift sağlam çizme ve bir çuval alın, gerisini bana bırakın.” Genç şaşkınlıkla da olsa kedinin dediğini yapmış. Çizmelerini giyen kedi iki ayağı üzerinde yürümeye başlamış, çuvalı omzuna atıp ormana gitmiş. Çuvalın içine biraz yem koyup ağzını açık bırakmış ve kısa sürede bir tavşan yakalamış. Tavşanı alıp kralın sarayına gitmiş ve eğilerek, “Yüce Kralım, bu hediyeyi size efendim Marki de Karabaş gönderdi,” demiş. Kral hediyeden memnun kalmış. Çizmeli Kedi günlerce krala keklikler, tavşanlar, geyikler götürmüş ve hepsini Marki de Karabaş adına sunmuş. Böylece kral, Marki’nin çok zengin ve cömert biri olduğuna inanmaya başlamış. Bir gün kedi kralın kızıyla birlikte nehir kenarında gezmeye çıkacağını öğrenmiş. Hemen efendisine, “Nehirde yıkanın, ne olursa olsun sakin olun,” demiş. Genç nehre girince kedi kıyafetlerini saklamış. Kralın arabası yaklaşırken yüksek sesle, “Yardım edin! Marki de Karabaş boğuluyor!” diye bağırmış. Kral askerlerine genci kurtartmış, fakat kıyafetlerinin çalındığını öğrenince ona en güzel saray elbiselerini giydirmiş. Prenses genci o halde görünce ona hayran kalmış. Bu sırada Çizmeli Kedi koşarak ilerlemiş, yolda gördüğü köylülere, “Birazdan kral geçecek, bu toprakların Marki de Karabaş’a ait olduğunu söyleyin yoksa başınız derde girer,” demiş. Herkes korkudan aynısını yapmış. Kral geçtiği her yerde geniş tarlaların, bağların ve çayırların Marki’ye ait olduğunu duyunca daha da etkilenmiş. En sonunda kedi büyük bir şatoya varmış; burası korkunç bir devinmiş. Dev sihirli güçlere sahipmiş, istediği hayvana dönüşebiliyormuş. Çizmeli Kedi içeri girip onu övmüş, “Gerçekten aslan olabiliyor musun?” demiş. Dev hemen kocaman bir aslana dönüşmüş. Kedi korkmuş gibi yapmış ama sonra, “Peki ya küçük bir fare olabilir misin?” diye sormuş. Dev bu kez küçücük bir fareye dönüşür dönüşmez kedi onu bir lokmada yutmuş. Şato artık boş kalmış. Kedi kapıya koşup kralı karşılamış ve buranın Marki de Karabaş’ın şatosu olduğunu söylemiş. Kral ihtişamlı şatoyu görünce çok etkilenmiş ve kızını Marki ile evlendirmeye karar vermiş. Genç adam kısa sürede gerçekten bir marka dönüşmüş, prensesle evlenmiş ve mutlu bir hayat sürmüş. Çizmeli Kedi ise sarayın en saygın üyesi olmuş, bir daha fare kovalamak zorunda kalmamış. Gökten üç çizme düşmüş; biri masalı anlatana, biri dinleyene, biri de zekânın gücüne inanana." },
+            { title: "Alaaddin", icon: "🧞", content: "Uzak diyarların birinde, yoksul ama hayal kurmayı seven genç bir delikanlı yaşarmış; adı Alaaddin’miş. Babası fakir bir terziymiş ve o küçükken vefat etmiş, Alaaddin annesiyle mütevazı bir evde büyümüş. Günlerini sokaklarda dolaşarak geçirir, büyük hayaller kurarmış. Bir gün şehre yabancı bir adam gelmiş ve Alaaddin’i görünce ona yaklaşmış. “Ben senin amcanım,” demiş, “Seni zengin edeceğim.” Oysa bu adam kötü niyetli bir büyücüymüş. Alaaddin’i kandırarak şehir dışındaki gizli bir mağaraya götürmüş. Mağaranın girişinde sihirli sözler söylemiş, yer yarılmış ve altınlarla dolu bir geçit açılmış. “İçeri gir, orada eski ve kirli bir lamba var. Sadece onu bana getir, başka hiçbir şeye dokunma,” demiş. Alaaddin mağaraya girmiş; içerisi mücevherler, altınlar ve paha biçilemez hazinelerle doluymuş. Söyleneni unutup cebini parlak taşlarla doldurmuş ve sonunda eski lambayı bulup almış. Çıkışa geldiğinde büyücü sabırsızlıkla, “Lambayı hemen ver!” diye bağırmış. Alaaddin önce dışarı çıkmak istemiş. Büyücü öfkeyle büyü yapmış ve mağaranın ağzını kapatmış. Alaaddin karanlıkta mahsur kalmış. Korku içinde düşünürken elindeki lambayı ovuşturmuş. Bir anda dumanlar yükselmiş ve devasa bir cin ortaya çıkmış. “Ben bu lambanın cinciyim, ne dilersen efendim?” demiş. Alaaddin şaşkınlıkla eve dönmek istediğini söylemiş, cin onu bir anda annesinin yanına götürmüş. Annesiyle birlikte lambanın sırrını öğrenmişler; cin sayesinde zenginlik ve rahatlık elde etmişler. Günlerden bir gün Alaaddin saray bahçesinde güzel prensesi görmüş ve ona âşık olmuş. Onunla evlenebilmek için cinden görkemli bir saray, değerli hediyeler ve ihtişamlı kıyafetler istemiş. Kral, Alaaddin’in zenginliğine ve cömertliğine hayran kalmış ve prensesle evlenmesine izin vermiş. Ancak kötü büyücü geri dönmüş, lambayı ele geçirmek için hile yapmış ve sarayı uzak bir diyara taşımış. Alaaddin umudunu kaybetmemiş, zekâsıyla lambayı geri almış ve cinden sarayı eski yerine getirmesini istemiş. Büyücü sonsuza dek ortadan kaybolmuş. Alaaddin ve prenses mutlu bir hayat sürmüşler; Alaaddin gücünü bencillik için değil, iyilik için kullanmayı öğrenmiş. Gökten üç lamba düşmüş; biri masalı anlatana, biri dinleyene, biri de kalbi temiz olana." },
+            { title: "Çirkin Ördek", icon: "🦢", content: "Sıcak bir yaz günü göl kenarındaki sazlıkların arasında ördek anne yumurtalarının üzerinde sabırla oturuyormuş. Günler sonra yumurtalar birer birer çatlamaya başlamış, sarı tüylü sevimli yavrular kabuklarından çıkmış. Fakat en büyük yumurta hâlâ çatlamamış. Ördek anne sabırla beklemiş, sonunda o yumurta da çatlamış ve içinden diğerlerinden çok daha büyük, gri tüylü, uzun boyunlu bir yavru çıkmış. Diğer ördekler şaşkınlıkla bakmış, “Bu ne biçim ördek?” diye fısıldaşmışlar. Kardeşleri onunla alay etmiş, çiftlikteki hayvanlar ona “Çirkin!” diye seslenmiş. Zavallı yavru nereye gitse itilip kakılmış, kimse onu aralarına almak istememiş. Çok üzülmüş ama elinden bir şey gelmemiş. Sonunda dayanamayıp çiftlikten kaçmış, ormanın içinden yürüyerek uzak bir göle ulaşmış. Orada yüzen bembeyaz, zarif kuğuları görmüş ve hayranlıkla izlemiş. “Ne kadar güzeller,” diye iç geçirmiş, “Keşke ben de onlar gibi olabilseydim.” Kuğular onu fark etmemiş bile, o ise uzaktan bakmakla yetinmiş. Sonbahar gelmiş, yapraklar dökülmüş, rüzgâr soğumuş. Kış bastırınca göl buz tutmuş, yavru açlık ve soğukla mücadele etmiş. Bazen insanlar onu fark edip biraz yem vermiş, bazen donmak üzereyken son anda kurtulmuş. Zorlu bir kıştan sonra nihayet ilkbahar gelmiş, güneş yeniden ısıtmaya başlamış. Yavru artık büyümüş, kanatları güçlenmişti. Göle geri dönmüş, suyun yüzeyine eğilip yansımasına bakmış. Gördüğü görüntü karşısında şaşkına dönmüş; gri ve çirkin sandığı yavru gitmiş, yerine bembeyaz tüyleri, uzun zarif boynu ve görkemli kanatları olan bir kuğu gelmişti. O an anlamış ki o hiçbir zaman çirkin bir ördek değilmiş, sadece henüz büyümemiş bir kuğuymuş. Az önce hayranlıkla izlediği kuğular yanına yaklaşmış, onu aralarına almışlar. Artık kimse ona gülmüyormuş. Çirkin Ördek diye anılan yavru, aslında sabırla büyüyen bir güzellikmiş. O günden sonra gölde gururla yüzmüş ve yaşadığı zorlukların onu daha güçlü yaptığını hiç unutmamış. Gökten üç tüy düşmüş; biri masalı anlatana, biri dinleyene, biri de kendini olduğu gibi kabul edene." },
+            { title: "Kurşun Asker", icon: "🎖️", content: "Bir zamanlar küçük bir çocuğa doğum gününde 25 tane kurşun asker hediye edilmiş. Askerlerin hepsi tüfekleri omuzlarında, göğüsleri ileride dimdik duruyormuş; fakat içlerinden biri diğerlerinden farklıymış. En son dökülürken kurşun yetmediği için tek bacaklı kalmış ama buna rağmen o da en az diğerleri kadar gururlu ve cesurmuş. Oyuncakların dizildiği masada renkli kaleler, minik arabalar ve kağıttan yapılmış süsler varmış. Masanın ortasında ise incecik kağıttan yapılmış zarif bir balerin duruyormuş. Balerin tek ayağının üstünde duruyor, diğer ayağını öyle ustaca kaldırıyormuş ki uzaktan bakınca o da tek bacaklı gibi görünüyormuş. Kurşun asker onu görür görmez kalbi hızla çarpmış, “O da benim gibi,” diye düşünmüş ve sessizce ona âşık olmuş. Ancak masada kıskanç bir oyuncak trol varmış. Gece yarısı gözlerini açıp askere fısıldamış: “Ona bakma!” Ama kurşun asker gözünü balerinden ayırmamış. O gece ansızın pencere açılmış ve asker bir rüzgârla aşağı düşmüş. İki sokak çocuğu onu bulmuş, eğlenmek için kağıttan bir gemi yapıp askeri içine koymuş ve yağmur suyunun aktığı kanala bırakmışlar. Küçük gemi hızla sürüklenmiş, karanlık bir kanalizasyona girmiş, sular yükselmiş, gemi dönüp durmuş ama kurşun asker tek bacağı üzerinde dimdik kalmış. Sonunda büyük bir balık gelip gemiyi yutmuş, asker de balığın midesine düşmüş. Günler sonra balık bir balıkçı tarafından tutulmuş ve tesadüf bu ya, aynı evin mutfağına getirilmiş. Aşçı balığı kesince içinden kurşun asker çıkmış. Onu tekrar oyuncakların olduğu masaya koymuşlar ve tam karşısında balerini görmüş. İkisi de sanki uzun ve zorlu bir yolculuktan sonra yeniden kavuşmuş gibi birbirlerine bakmışlar. Tam o sırada kapı çarpılmış, rüzgâr askeri şömineye savurmuş. Alevler onu sarmış ama o yine dimdik durmuş, yüzü balerine dönükmüş. Balerin de rüzgârla havalanıp onun yanına düşmüş. Sabah olduğunda küllerin arasında küçük bir kurşun kalp ve balerinden geriye kalan yanmış bir pul parçası kalmış. Böylece kurşun asker ve balerin, her şeye rağmen birbirlerine olan sevgilerini son ana kadar korumuşlar." },
+            { title: "Kar Kraliçesi", icon: "🧊", content: "Bir varmış bir yokmuş, aynı mahallede büyüyen Kay ve Gerda adında iki yakın arkadaş varmış. Evlerinin pencereleri birbirine bakar, yazın güllerin arasında oynar, kışın camlara vuran kar tanelerini birlikte izlerlermiş. Birbirlerini kardeş gibi severlermiş. Fakat bir gün gökyüzünde dolaşan kötü bir aynanın parçaları rüzgârla etrafa saçılmış. Bu ayna, şeytanın yaptığı bir aynaymış; güzel olanı çirkin, iyi olanı kötü gösterirmiş. Küçücük bir kıymık Kay’in gözüne, bir diğeri kalbine saplanmış. O andan sonra Kay’in bakışları değişmiş; gülleri çirkin, Gerda’nın sevgisini anlamsız görmeye başlamış. Kalbi buz kesmiş, sözleri sertleşmiş. Gerda ne yaparsa yapsın eski Kay’i geri getirememiş. Kış geldiğinde Kar Kraliçesi beyaz kızağıyla şehre uğramış. Üzerinde kar gibi parlayan bir pelerin varmış, gözleri buz kadar soğukmuş. Kay onu görünce büyülenmiş gibi kızağa binmiş ve Kar Kraliçesi onu kuzeydeki buzdan sarayına götürmüş. Gerda arkadaşının kaybolduğunu öğrenince hiç korkmadan yola çıkmış. Uzun ve zorlu bir yolculuk başlamış; önce çiçeklerle dolu bir bahçede yaşayan büyücü bir kadının yanında kalmış ama Kay’i unutmadığını fark edip oradan ayrılmış. Sonra bir prens ve prenses ona sıcak giysiler ve bir araba vermiş. Ormanda haydutlara yakalanmış ama içlerinden merhametli bir soyguncu kız onu serbest bırakmış. Bir Ren geyiği Gerda’yı sırtına alıp buzlu topraklara taşımış. Sonunda Finli bilge bir kadın ona gerçek gücün kalbindeki sevgi olduğunu söylemiş ve yolu göstermiş. Gerda kar fırtınaları arasından geçerek buzdan saraya ulaşmış. İçeride Kay buz gibi yerde oturmuş, Kar Kraliçesi’nin verdiği buz parçalarıyla “sonsuzluk” kelimesini oluşturacak bir bulmaca çözmeye çalışıyormuş. Gerda’yı görünce tanımamış, gözleri soğuk kalmış. Gerda onun yanına koşmuş ve ağlamaya başlamış. Sıcak gözyaşları Kay’in göğsüne damlayınca kalbindeki buz erimeye başlamış. Kay’in gözlerinden de yaşlar akmış ve o ağlarken gözüne saplanan kıymık dışarı düşmüş. Bir anda eski Kay geri dönmüş, Gerda’ya sarılmış. İkisi birlikte saraydan çıkmış, Kar Kraliçesi’nin büyüsü bozulmuş. Uzun yolculuğun ardından evlerine dönmüşler ve artık kalplerinin sıcaklığının en güçlü büyü olduğunu biliyorlarmış. Gökten üç kar tanesi düşmüş; biri masalı anlatana, biri dinleyene, biri de sevginin gücüne inanana." },
+            { title: "Fareli Köyün Kavalcısı", icon: "🎵", content: "Bir zamanlar farelerin istila ettiği bir kasaba varmış. Sokaklarda, evlerde, ambarlarda binlerce fare dolaşıyor, yiyecekleri kemiriyor, insanları korkutuyormuş. Ne tuzaklar işe yaramış ne de kediler fayda etmiş. Çaresiz kalan belediye başkanı meydanda bir ilan yayınlamış: “Kim bizi bu farelerden kurtarırsa ona bir kese altın vereceğim.” Günlerden bir gün kasabaya rengârenk giysiler giymiş, başında şapka, elinde ince uzun bir kaval taşıyan tuhaf bir adam gelmiş. “Ben bu işi yaparım,” demiş sakin bir sesle. Halk umutsuz ama meraklıymış. Adam kavalını dudaklarına götürmüş ve büyülü bir melodi çalmaya başlamış. O an evlerin altından, duvarların içinden, ambarlardan tüm fareler çıkmış ve sanki görünmez bir iple çekiliyormuş gibi kavalcının peşine takılmış. Kavalcı yürümüş, fareler ardı sıra onu izlemiş. Onları nehre kadar götürmüş ve melodiyi kesmeden suyun içine doğru ilerlemiş. Fareler de peşinden gitmiş ve hepsi suda kaybolmuş. Kasaba bir anda farelerden kurtulmuş. Ancak iş ödeme vaktine gelince belediye başkanı sözünden dönmüş. “Bir kese altın çok fazla, sana birkaç altın yeter,” demiş. Kavalcının yüzü sertleşmiş. “Sözünüzü tutmadınız,” demiş, “O halde ben de size ders vereceğim.” Ertesi gün yeniden kavalını çalmaya başlamış ama bu kez melodi daha neşeli ve çekiciymiş. Kasabadaki bütün çocuklar evlerinden çıkmış, gülerek ve dans ederek kavalcının peşine takılmış. Anne babalar ne olduğunu anlayamadan çocuklar kasabadan uzaklaşmış. Kavalcı onları dağdaki bir mağaraya götürmüş ve içeri sokup kapıyı kapatmış. Yalnızca topallayan bir çocuk geride kalmış çünkü hızlı yürüyememiş. O çocuk olanları kasabalılara anlatmış. Çocuklarını kaybeden halk büyük bir pişmanlık duymuş, belediye başkanı hatasını anlamış. Hemen kavalcıyı bulmuş, diz çökerek özür dilemiş ve söz verdiği altınların tamamını vermiş. Kavalcı bir süre sessiz kalmış, sonra melodisini değiştirmiş. Mağaranın kapısı açılmış ve çocuklar sağ salim dışarı çıkmış. O günden sonra kasabada kimse verdiği sözü tutmamazlık etmemiş, çünkü herkes sözün altından daha değerli olduğunu öğrenmiş. Gökten üç nota düşmüş; biri masalı anlatana, biri dinleyene, biri de sözünde durana." },
+            { title: "Üç Küçük Domuzcuk", icon: "🐷", content: "Bir varmış bir yokmuş, üç küçük domuzcuk büyüyüp kendi ayakları üzerinde durmaya karar vermişler ve annelerine veda ederek ormana doğru yola çıkmışlar. Anneleri giderken, “Ne yaparsanız yapın ama sağlam ve güvenli evler yapın,” diye tembihlemiş. Birinci domuzcuk çalışmayı pek sevmezmiş, en kolay yolu seçmiş ve kısa sürede samandan bir ev yapmış. “Bitti bile, artık keyfime bakarım,” demiş. İkinci domuzcuk biraz daha gayretliymiş, tahtalardan bir ev yapmış ama o da çabucak bitirip dinlenmek istemiş. Üçüncü domuzcuk ise sabırlı ve akıllıymış. Günlerce uğraşmış, ağır tuğlaları taşımış, harç karıp sağlam bir tuğla ev inşa etmiş. Diğer kardeşleri onunla dalga geçmiş ama o aldırmamış. Günlerden bir gün ormanda aç bir kurt dolaşıyormuş. Samandan evi görünce sinsice yaklaşmış ve kapıyı çalmış. “Küçük domuzcuk, beni içeri al,” demiş tatlı bir sesle. Domuzcuk korkmuş ama cesaretini toplayıp, “Hayır, almam,” demiş. Kurt dişlerini göstererek, “O zaman üflerim ve evini yıkarım!” demiş. Güçlü bir nefesle üflemiş ve saman ev bir anda dağılmış. Küçük domuzcuk can havliyle kaçıp tahta eve sığınmış. Kurt oraya da gelmiş. “İçeri alın beni!” diye bağırmış. İki domuzcuk birlikte, “Hayır!” demişler. Kurt yine üflemiş, tahta ev de çatırdayarak yıkılmış. İki kardeş hızla tuğla eve koşmuş. Kurt bu evi görünce sinirlenmiş, var gücüyle üflemiş, üflemiş ama tuğla ev yerinden bile oynamamış. Kurt hırsla etrafında dolaşmış ve bacadan inmeye karar vermiş. Ancak üçüncü domuzcuk bunu fark etmiş, bacanın altına büyük bir kazan koyup kaynar su hazırlamış. Kurt bacadan aşağı süzülürken kendini kaynar suyun içinde bulmuş. Canı yanan kurt uluyarak kaçmış ve bir daha o ormana gelmemiş. Üç küçük domuzcuk o günden sonra birlikte tuğla evde yaşamış ve çalışkanlık ile sabrın her zaman tembellikten daha güçlü olduğunu hiç unutmamışlar. Gökten üç tuğla düşmüş; biri masalı anlatana, biri dinleyene, biri de sağlam temeller atanlara." }
+        ];
+
+        let currentStory = 0;
+        let currentSpeech = null;
+
+        function initStories() {
+            const grid = document.getElementById('storyGrid');
+            grid.innerHTML = '';
+            stories.forEach((story, index) => {
+                const item = document.createElement('div');
+                item.className = 'story-item' + (index === 0 ? ' active' : '');
+                item.innerHTML = `<i>${story.icon}</i><br>${story.title}`;
+                item.onclick = () => selectStory(index);
+                grid.appendChild(item);
+            });
+            document.getElementById('storyDisplay').innerHTML = stories[0].content;
+        }
+
+        function selectStory(index) {
+            currentStory = index;
+            document.querySelectorAll('.story-item').forEach((item, i) => {
+                if(i === index) item.classList.add('active');
+                else item.classList.remove('active');
+            });
+            document.getElementById('storyDisplay').innerHTML = stories[index].content;
+            stopStory();
+        }
+
+        function playStory() {
+            stopStory();
+            const text = stories[currentStory].content;
+            
+            currentSpeech = new SpeechSynthesisUtterance(text);
+            currentSpeech.lang = 'tr-TR';
+            currentSpeech.rate = 0.9;
+            
+            const voices = window.speechSynthesis.getVoices();
+            const turkishVoice = voices.find(voice => voice.lang.includes('tr'));
+            if(turkishVoice) currentSpeech.voice = turkishVoice;
+            
+            currentSpeech.onstart = () => {
+                document.getElementById('playStoryBtn').classList.add('active');
+            };
+            
+            currentSpeech.onend = () => {
+                document.getElementById('playStoryBtn').classList.remove('active');
+                currentSpeech = null;
+            };
+            
+            currentSpeech.onerror = () => {
+                document.getElementById('playStoryBtn').classList.remove('active');
+                currentSpeech = null;
+            };
+            
+            window.speechSynthesis.speak(currentSpeech);
+        }
+
+        function stopStory() {
+            if(window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+            document.getElementById('playStoryBtn').classList.remove('active');
+            currentSpeech = null;
+        }
+
+        // ========== PANEL GEÇİŞ ==========
+        function switchPanel(panel) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(panel + 'Panel').classList.remove('hidden');
+            event.target.classList.add('active');
+            
+            if(panel !== 'stories') {
+                stopStory();
+            }
+        }
+
+        // ========== CANLI SAAT ==========
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const seconds = now.getSeconds().toString().padStart(2, '0');
+            document.getElementById('liveClock').textContent = `🕐 ${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ========== BAŞLANGIÇ ==========
+        loadUserData();
+        initTarot();
+        initStories();
+        startTimer();
+        updateAchievementsUI();
+
+        // Varsayılan duygu
+        setMood('mutlu');
+
+        // İlk hikaye metni
+        if(userData.storyText) {
+            document.getElementById('storyContent').innerHTML = userData.storyText;
+        }
+    </script>
+</body>
+</html>
